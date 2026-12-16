@@ -1,120 +1,74 @@
-<table>
-  <tr>
-    <td width="18%" align="center" valign="middle">
-      <img src="Branding/master_icon.png" alt="Оригинальная эмблема Blade" width="150">
-    </td>
-    <td width="82%" valign="middle">
-      <img src="assets/blade-github-hero.svg" alt="Blade — Свой знак / Our Mark" width="100%">
-    </td>
-  </tr>
-</table>
+<p align="center"><img src="assets/storm/cover.jpg" width="100%" alt="Blade Storm — браузер на базе Firefox для Windows"></p>
 
 <p align="center">
-  <a href="https://github.com/deni41144/blade-browser/releases/latest/download/Blade-Setup.exe"><img src="https://img.shields.io/badge/Скачать%20Blade-Windows%20x64-C8102E?style=for-the-badge&logo=windows&logoColor=white" alt="Скачать Blade для Windows x64"></a>
-  <a href="https://github.com/deni41144/blade-browser/releases/latest"><img src="https://img.shields.io/badge/Текущая%20глава-Свой%20знак-292329?style=for-the-badge" alt="Текущий релиз — Свой знак"></a>
-  <a href="https://github.com/deni41144/blade-browser/releases"><img src="https://img.shields.io/badge/Архив-всех%20релизов-292329?style=for-the-badge&logo=github&logoColor=white" alt="Все релизы Blade"></a>
+  <a href="https://github.com/deni41144/blade-browser/releases/download/v2.3.28/Blade-Storm-Setup-x64.exe"><img src="assets/storm/download.png" width="360" alt="Скачать установщик Blade Storm для Windows x64"></a>
 </p>
-
 <p align="center">
-  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-55515A" alt="Windows 10 и 11">
-  <img src="https://img.shields.io/badge/Engine-Firefox%20Gecko-FF7139" alt="Движок Firefox Gecko">
-  <img src="https://img.shields.io/badge/Release-Our%20Mark-C8102E" alt="Release Our Mark">
+  <strong><a href="https://github.com/deni41144/blade-browser/releases/download/v2.3.28/Blade-Storm-Setup-x64.exe">Скачать для Windows 10 / 11 · x64 · 533 МиБ</a></strong><br>
+  <a href="https://github.com/deni41144/blade-browser/releases/download/v2.3.28/Blade-Storm-Setup-x64.exe.sha256">SHA-256</a> · <a href="https://github.com/deni41144/blade-browser/releases/tag/v2.3.28">Что нового</a> · <a href="#update">У меня уже есть Blade</a> · <a href="#english">English</a>
 </p>
 
-<p align="center"><a href="#ru">Русский</a> · <a href="#en">English</a></p>
+# Blade Storm
 
----
+Выберите обои при установке, а потом откройте **B → Пресеты**. В «Маске» над городом идёт дождь, у «Лунного экспресса» летят лепестки, а в «Зимней полосе» падает снег. Можно оставить любимый фон и сменить только цвет, форму вкладок и материал панели.
 
-<a id="ru"></a>
+[![Новая вкладка Blade Storm: Маска и стеклянные плитки](assets/storm/mask.jpg)](assets/storm/mask.jpg)
 
-## Blade — браузер с характером
+| [Зимняя полоса](assets/storm/winter.jpg) | [Маска в ASCII](assets/storm/ascii.jpg) |
+|:---:|:---:|
+| [![Снег над аэродромом](assets/storm/winter.jpg)](assets/storm/winter.jpg) | [![Портрет из символов](assets/storm/ascii.jpg)](assets/storm/ascii.jpg) |
 
-Blade — браузер для Windows на движке Firefox. Gecko остаётся под капотом; Blade добавляет свой интерфейс, тёмные темы, оформление сайтов и инструменты управления фоновыми вкладками.
+### Настройте свою новую вкладку
 
-**Текущая глава — «Свой знак» / Our Mark.** У релизов есть имена, а технические номера сохранены только в тегах и файлах: они нужны для безопасного поиска обновлений и отката.
+| В меню **B** | Что можно сделать |
+| --- | --- |
+| [Плитки](assets/storm/tiles.jpg) | Сравнить 11 видов на своих сайтах, примерить «Билет» или «Капсулу» и отменить выбор. |
+| [Пресеты](assets/storm/presets.jpg) | Сохранить сочетание обоев, формы и отделки. На выбор 5 форм вкладок и 24 материала. |
+| Эффекты | Выбрать погоду и курсор. Нажмите булавку рядом с крестиком, чтобы меню оставалось открытым. |
+| Звуки | Прослушать «Бархат», «Шёлк», «Пробку» и «Жемчуг». Выключить отдельно щелчки, звуки вкладок или смены темы. |
+| Ресурсы | Включить «Эко», чтобы остановить движение обоев. |
 
-### Скачать и начать
+<a id="update"></a>
+## Установка и обновление
 
-- **Установить впервые:** [скачать автономный установщик](https://github.com/deni41144/blade-browser/releases/latest/download/Blade-Setup.exe). Браузер уже внутри — отдельный Firefox не нужен.
-- **Обновить Blade:** откройте **B → Обновы → Проверить сейчас** или скачайте патч со [страницы текущего релиза](https://github.com/deni41144/blade-browser/releases/latest).
-- **Найти предыдущий выпуск:** откройте [архив релизов](https://github.com/deni41144/blade-browser/releases). Доступные файлы и SHA-256 указаны на странице каждого выпуска.
+**Первый запуск Storm.** [Скачайте установщик](https://github.com/deni41144/blade-browser/releases/download/v2.3.28/Blade-Storm-Setup-x64.exe), выберите обои, папку и ярлыки. Запускайте браузер через ярлык **Blade Storm**. Понадобится около 800 МиБ свободного места. Установка рассчитана на текущего пользователя Windows.
 
-Установщик рассчитан на Windows x64. Он пока **не подписан сертификатом издателя**, поэтому Windows может показать предупреждение SmartScreen. Чтобы проверить загруженный файл, сравните вывод `Get-FileHash` с `.sha256` из того же релиза:
+**Если у вас классическая Blade 2.3.x**, откройте **B → Обновления → Проверить сейчас** и подтвердите обновление. Патч 2.3.28 добавляет в меню ссылку на Storm. Вы продолжите пользоваться классической версией браузера. Перед обновлением сделайте резервную копию, особенно если вручную меняли оформление.
 
-```powershell
-Get-FileHash .\Blade-Setup.exe -Algorithm SHA256
-```
+**Переход на Storm — по желанию.** Установщик создаёт отдельный профиль. История, пароли, расширения и закладки классической Blade автоматически не переносятся. Закладки можно экспортировать в HTML и импортировать в Storm. Выберите для Storm отдельную папку.
 
-### Что меняет Blade
+**Если Storm уже установлена**, закройте её окна и запустите установщик повторно для восстановления файлов приложения. Существующий профиль останется на месте. У Storm нет автоматического обновления через канал классической Blade. Новые выпуски публикуются в [Releases](https://github.com/deni41144/blade-browser/releases).
 
-**Интерфейс и визуал**
+<details>
+<summary>Посмотреть установщик и проверить скачанный файл</summary>
 
-- 10 тёмных тем и конструктор своей темы, панель B, плитки и обложки сайтов.
-- Новая вкладка с авторскими фонами, часами, погодой и ярлыками.
-- Темы и анимации Blade остаются включены в активном окне.
+![Установщик Blade Storm с выбором обоев](assets/storm/setup.png)
 
-**Работа в фоне**
+Установщик без цифровой подписи издателя. Windows может показать предупреждение. В PowerShell из папки загрузок выполните:
 
-- Неиспользуемые веб-вкладки выгружаются после 30 минут бездействия; закреплённые вкладки, звук, PiP и демонстрация экрана защищены.
-- Эффекты приостанавливаются у свёрнутого или неактивного окна и возвращаются вместе с фокусом.
-- Расход памяти зависит от сайтов, расширений и открытых страниц; фиксированный объём RAM не обещается.
+~~~powershell
+Get-FileHash .\Blade-Storm-Setup-x64.exe -Algorithm SHA256
+~~~
 
-### Приватность и устройство
+Сравните результат с [SHA-256 установщика](https://github.com/deni41144/blade-browser/releases/download/v2.3.28/Blade-Storm-Setup-x64.exe.sha256). Если суммы различаются, не запускайте файл.
 
-- Blade основан на Firefox и использует движок Gecko; это кастомная сборка, а не новый движок браузера.
-- Защиту от отслеживания обеспечивает Firefox ETP и uBlock Origin.
-- DNS-over-HTTPS настраивается пользователем; Blade не обещает скрыть посещённые сайты от всех сетевых сторон.
-- Обновлятор Blade загружает патч потоком на диск, проверяет SHA-256, делает резервную копию и умеет откатывать неудачное применение.
-- Фирменный значок назначается самим окнам Blade; обновление также переводит старые ярлыки и закреплённые ссылки с `firefox.exe` на Blade launcher.
-- В сборке используется Firefox `158.0`; исходный `firefox.exe` сохраняет действительную подпись Mozilla Corporation.
+</details>
 
-### Имена релизов
+<a id="english"></a>
+## English
 
-Начиная с **Кровавой Луны / Blood Moon**, у каждого обновления будет собственное имя-глава. Номер останется в технической метке и именах файлов, чтобы updater мог безопасно сравнивать сборки и выполнять откат. Старые выпуски сохраняют свои исходные заголовки.
+**[Download Blade Storm for Windows x64](https://github.com/deni41144/blade-browser/releases/download/v2.3.28/Blade-Storm-Setup-x64.exe)** · [SHA-256](https://github.com/deni41144/blade-browser/releases/download/v2.3.28/Blade-Storm-Setup-x64.exe.sha256) · [Release notes](https://github.com/deni41144/blade-browser/releases/tag/v2.3.28)
 
----
+Blade Storm is a Firefox-based browser for Windows 10 and 11. Pick a wallpaper during setup and use the **B** menu to change site tiles, tab shapes, materials, sound and motion. The installer is in Russian. Storm runs alongside classic Blade and uses a separate profile.
 
-<a id="en"></a>
+**Classic Blade 2.3.x:** check for updates in the B menu. The 2.3.28 patch adds a link to Storm without switching browsers. Storm does not import the classic profile or use the classic auto-updater. Reinstalling Storm preserves its existing profile.
 
-## Blade — a browser with a point of view
+[Installer sources and test instructions](StormSetup/README.md) · [Release archive](https://github.com/deni41144/blade-browser/releases)
 
-Blade is a Windows browser built on Firefox. Gecko stays under the hood; Blade adds its own interface, dark themes, website artwork and background-tab controls.
+## Авторы и лицензии / Credits
 
-**The current chapter is “Our Mark.”** Releases have names; technical numbers remain in tags and filenames so the updater can compare builds and roll back safely.
-
-### Download and get started
-
-| You need | Go here |
-|---|---|
-| Install Blade | [Download the standalone installer](https://github.com/deni41144/blade-browser/releases/latest/download/Blade-Setup.exe). The browser is embedded; no separate Firefox download is needed. |
-| Update Blade | Open **B → Обновы → Проверить сейчас**, or choose the patch on the [latest release page](https://github.com/deni41144/blade-browser/releases/latest). |
-| Browse previous releases | [All releases](https://github.com/deni41144/blade-browser/releases). Available downloads and SHA-256 files are listed on each release page. |
-
-The installer targets Windows x64. It is **not signed with a publisher certificate**, so Windows SmartScreen may show a warning. Compare `Get-FileHash` with the `.sha256` file from the same release to verify a download.
-
-### What Blade adds
-
-- Ten dark themes, a custom theme builder, the B panel, themed tiles and website artwork.
-- An authored new-tab page with backgrounds, a clock, weather and shortcuts.
-- Unused web tabs unload after 30 minutes. Pinned tabs, audio, Picture-in-Picture and screen sharing are protected.
-- Browser effects pause while the window is minimized or unfocused and return with focus; the active window keeps its full Blade look.
-- Memory use depends on websites, extensions and open pages; Blade does not promise a fixed RAM number.
-- Firefox Enhanced Tracking Protection and uBlock Origin. DNS-over-HTTPS stays user-configurable.
-- One-click updates with streamed downloads, SHA-256 verification, backup and rollback.
-- The Blade taskbar icon is applied to browser windows; updates also repair old shortcuts that launched `firefox.exe` directly.
-
-Blade uses Firefox `158.0`; the original `firefox.exe` keeps its valid Mozilla Corporation signature. Blade is a custom Firefox build, not a separate browser engine.
-
-### Release names
-
-Starting with **Blood Moon**, each update gets its own chapter name. The technical tag and filenames stay in place so the updater can compare builds and recover safely. Older releases keep their original titles.
-
----
-
-## Credits and license
-
-- Browser, code, interface and themes — **Denis Bobliksov**.
-- Widget and cover artwork — **zxvolfik**, used with permission and attribution.
-- Firefox is distributed under the Mozilla Public License 2.0. See [LICENSE.md](LICENSE.md) for the engine, Blade code and artwork terms.
+- **Denis Bobliksov** — браузер, код, интерфейс и темы.
+- **zxvolfik** — иллюстрации виджетов и обложек, используются с разрешения автора.
+- Условия для кода и иллюстраций Blade указаны в [LICENSE.md](LICENSE.md). Движок Firefox распространяется по [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/).
 
 *Blade is an independent project based on Mozilla Firefox. It is not affiliated with or endorsed by Mozilla. Firefox is a trademark of the Mozilla Foundation.*

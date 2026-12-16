@@ -1,0 +1,72 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Blade Storm" Width="1000" Height="652" WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="NoResize" Background="#101116" Foreground="#F7F7FA" FontFamily="Segoe UI" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" SnapsToDevicePixels="True">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Tint" Color="#D9C3FF"/>
+    <Style TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#E1E2EB"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="14,8"/><Setter Property="FontSize" Value="14"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Plate" Background="{TemplateBinding Background}" CornerRadius="9" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Plate" Property="BorderBrush" Value="{DynamicResource Tint}"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Plate" Property="BorderBrush" Value="White"/><Setter TargetName="Plate" Property="Effect"><Setter.Value><DropShadowEffect ShadowDepth="0" BlurRadius="6" Color="#8D83B7"/></Setter.Value></Setter></Trigger>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Plate" Property="Opacity" Value="0.74"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="Plate" Property="Opacity" Value="0.5"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="CheckBox"><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#D7D7E1"/><Setter Property="FontSize" Value="14"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+      <StackPanel Orientation="Horizontal"><Border x:Name="Square" Width="19" Height="19" CornerRadius="5" BorderBrush="#555967" BorderThickness="1" Background="#1B1D26"><Path x:Name="Tick" Visibility="Hidden" Data="M 1,5 L 5,9 12,1" Stroke="#141421" StrokeThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center" StrokeLineJoin="Round"/></Border><ContentPresenter VerticalAlignment="Center" Margin="9,0,0,0"/></StackPanel>
+      <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Square" Property="Background" Value="{DynamicResource Tint}"/><Setter TargetName="Square" Property="BorderBrush" Value="{DynamicResource Tint}"/><Setter TargetName="Tick" Property="Visibility" Value="Visible"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Square" Property="BorderBrush" Value="White"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Square" Property="BorderBrush" Value="White"/></Trigger></ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter></Style>
+    <Style x:Key="Hint" TargetType="TextBlock"><Setter Property="FontSize" Value="14"/><Setter Property="Foreground" Value="#ABADBD"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="LineHeight" Value="21"/></Style>
+    <Style x:Key="Label" TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe UI Semibold"/><Setter Property="FontSize" Value="15"/><Setter Property="Foreground" Value="#F1F1F6"/></Style>
+  </Window.Resources>
+  <Viewbox Stretch="Uniform"><Border Width="1000" Height="652" BorderThickness="1" BorderBrush="#363644"><Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="448"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Grid x:Name="Art" ClipToBounds="True" Background="#171829">
+      <Image x:Name="Hero" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+      <StackPanel Margin="34,30,0,0" Orientation="Horizontal" VerticalAlignment="Top">
+        <Path Data="M0,30 L5,0 16,0 C30,0 31,10 23,15 C34,23 22,32 10,31 L10,26 C20,26 26,21 17,17 L8,12 6,30 Z M9,5 L19,12 C25,6 18,5 9,5 Z" Fill="White" Stretch="Uniform" Width="27" Height="32"/>
+        <TextBlock Text="B L A D E" FontSize="20" FontFamily="Segoe UI Black" Margin="12,0,0,0" VerticalAlignment="Center"/>
+      </StackPanel>
+      <StackPanel VerticalAlignment="Bottom" Margin="34,0,30,36">
+        <StackPanel Orientation="Horizontal"><Rectangle Fill="{DynamicResource Tint}" Height="2" Width="32" VerticalAlignment="Center"/><TextBlock x:Name="Index" FontSize="13" FontFamily="Consolas" FontWeight="Bold" Margin="12,0,0,0" Foreground="{DynamicResource Tint}"/></StackPanel>
+        <TextBlock x:Name="SceneName" FontFamily="Georgia" FontSize="36" Margin="0,11,0,8" TextWrapping="Wrap"/>
+        <TextBlock x:Name="SceneNote" Foreground="#DFDEEF" FontSize="14"/>
+      </StackPanel>
+    </Grid>
+    <Grid Grid.Column="1" Background="#121319">
+      <Grid Height="54" VerticalAlignment="Top" x:Name="Bar" Background="Transparent">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,14,0"><Button x:Name="Min" Width="37" Height="34" Padding="0" ToolTip="Свернуть" AutomationProperties.Name="Свернуть"><Path Data="M0,0L12,0" Stroke="#AAADBB" StrokeThickness="1.4"/></Button><Button x:Name="Close" Width="37" Height="34" Padding="0" ToolTip="Закрыть" AutomationProperties.Name="Закрыть"><Path Data="M0,0L10,10 M10,0L0,10" Stroke="#AAADBB" StrokeThickness="1.45"/></Button></StackPanel>
+      </Grid>
+      <Grid Margin="44,48,44,32">
+        <StackPanel VerticalAlignment="Top">
+          <TextBlock Text="B L A D E    /    V 2     ·     W I N D O W S" Foreground="{DynamicResource Tint}" FontFamily="Segoe UI Semibold" FontSize="11"/>
+          <TextBlock x:Name="Headline" Text="Blade Storm" FontFamily="Segoe UI Semibold" FontSize="43" Margin="-2,4,0,5"/>
+          <TextBlock x:Name="Intro" Style="{StaticResource Hint}" Text="Установка для текущего пользователя. У браузера будет отдельный профиль со своими закладками и настройками."/>
+          <StackPanel x:Name="Options" Margin="0,25,0,0">
+            <Grid><TextBlock Style="{StaticResource Label}" Text="Стартовые обои"/><TextBlock x:Name="Current" FontSize="13" Foreground="{DynamicResource Tint}" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+            <UniformGrid x:Name="Thumbs" Columns="6" Rows="1" Margin="-3,10,-3,0" Height="58"/>
+            <TextBlock x:Name="Existing" Margin="0,8,0,0" Visibility="Collapsed" Style="{StaticResource Hint}" Text="Сохраним ваши обои, закладки и настройки."/>
+            <TextBlock Style="{StaticResource Label}" Text="Папка установки" Margin="0,22,0,10"/>
+            <Grid Height="43"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <Border CornerRadius="8" Background="#1C1E27" BorderBrush="#363946" BorderThickness="1"><TextBox x:Name="Folder" AutomationProperties.Name="Папка установки" Background="Transparent" BorderThickness="0" VerticalContentAlignment="Center" Padding="11,0" Foreground="#ECECF2" CaretBrush="White" FontSize="13" IsReadOnly="True"/></Border>
+              <Button x:Name="Change" Grid.Column="1" Content="Изменить" Margin="9,0,0,0" BorderBrush="#393B49"/>
+            </Grid>
+            <TextBlock x:Name="Space" Margin="0,7,0,0" FontSize="13" Foreground="#999EAF"/>
+            <StackPanel Orientation="Horizontal" Margin="0,24,0,0"><CheckBox x:Name="Desktop" Content="Ярлык на рабочем столе" Margin="0,0,23,0" IsChecked="True"/><CheckBox x:Name="Menu" Content="В меню «Пуск»" IsChecked="True"/></StackPanel>
+          </StackPanel>
+          <StackPanel x:Name="Status" Visibility="Collapsed" Margin="0,66,0,0">
+            <TextBlock x:Name="Percent" Foreground="{DynamicResource Tint}" FontFamily="Segoe UI Light" FontSize="64"/>
+            <Grid Height="7" Margin="0,18,0,20"><Border CornerRadius="4" Background="#343643"/><Border x:Name="Fill" HorizontalAlignment="Left" CornerRadius="4" Background="{DynamicResource Tint}" Width="0"/></Grid>
+            <TextBlock x:Name="Stage" Style="{StaticResource Label}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel VerticalAlignment="Bottom">
+          <TextBlock x:Name="Alert" Foreground="#FFB6BC" Margin="0,0,0,11" TextWrapping="Wrap" MaxHeight="58" FontSize="13"/>
+          <Border Height="1" Background="#2C2E39" Margin="0,0,0,20"/>
+          <Grid><StackPanel VerticalAlignment="Center" x:Name="Specs"><TextBlock Text="Windows 10 / 11   ·   x64" FontFamily="Segoe UI Semibold" FontSize="13"/><TextBlock Text="Версия 158.0" FontSize="12" Foreground="#9FA3B6" Margin="0,4,0,0"/></StackPanel>
+            <Button x:Name="Go" Background="{DynamicResource Tint}" Foreground="#17121E" Width="216" Height="54" Padding="12,9" HorizontalAlignment="Right" FontSize="16" FontFamily="Segoe UI Semibold" IsDefault="True"><StackPanel Orientation="Horizontal"><TextBlock x:Name="ActionText" Text="Установить"/><Path Data="M0,7L18,7 M11,0L18,7 11,14" Stroke="#17121E" StrokeThickness="1.8" StrokeLineJoin="Round" Margin="18,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+          </Grid>
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Grid></Border></Viewbox>
+</Window>

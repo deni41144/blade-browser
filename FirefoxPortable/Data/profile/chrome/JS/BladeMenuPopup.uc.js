@@ -564,6 +564,7 @@
           row('Доступна v' + upd.available + ' — обновить', { bladeUpdate: 'install' }, { noDot: true, accent: true });
         }
         row('Проверить сейчас', { bladeUpdate: 'check' }, { noDot: true });
+        row('Blade Storm · отдельная установка ↗', { bladeUpdate: 'storm' }, { noDot: true });
         const updAuto = Services.prefs.getBoolPref('blade.update.auto', true);
         row('Автопроверка (раз в сутки)', { bladeUpdate: updAuto ? 'autooff' : 'autoon' }, { on: updAuto });
       } else if (tab === 'perf') {
@@ -876,6 +877,7 @@
           else if (ds.bobliksEdit === 'off') { Services.prefs.clearUserPref('bobliks.dial.edit'); }
           // bladeReader on/off снесён 2026-09-13 вместе с инверт-механикой (Dark Reader)
           else if (ds.bladeUpdate === 'install') { try { window.BladeUpdater.install(); close = true; } catch (e) { mark('ERR updInst ' + e); } }
+          else if (ds.bladeUpdate === 'storm') { close = true; window.openTrustedLinkIn('https://github.com/deni41144/blade-browser/releases/tag/v2.3.28', 'tab'); }
           else if (ds.bladeUpdate === 'check') { try { window.BladeUpdater.check(true); } catch (e) { mark('ERR updCheck ' + e); } }
           else if (ds.bladeUpdate === 'autoon') { Services.prefs.setBoolPref('blade.update.auto', true); }
           else if (ds.bladeUpdate === 'autooff') { Services.prefs.setBoolPref('blade.update.auto', false); }
