@@ -12,7 +12,10 @@ with zipfile.ZipFile(x) as z:
  if len(sys.argv)==3:
   fresh=revised(md).encode('utf8');assert fresh!=z.read(names[key])
   notes=('Blade '+ver+' · Storm'+chr(10)+'В меню B → Обновления добавлена ссылка на отдельную сборку Blade Storm. Этот патч обновляет только классическую ветку. Профиль Storm создаётся отдельно. Перед обновлением сохраните резервную копию.'+chr(10)).encode('utf8')
-  changes={key:fresh,'files/chrome/VERSION':ver.encode('ascii'),'files/chrome/CODENAME':b'Storm Bridge','CHANGES.txt':notes}
+  fixedUpdate=Path(__file__).with_name('classic-blade-apply-update.ps1').read_bytes()
+  assert hashlib.sha256(z.read(names['files/chrome/resources/blade-apply-update.ps1'])).hexdigest()=='beb5a8bc10a910f846839c0e2136e159c2f58b0868abf5db31aa73a8db38a32e'
+  assert b'$unpackedEngine' in fixedUpdate and b'browser.newtabpage.blade.pinnedOnly' in fixedUpdate
+  changes={key:fresh,'files/chrome/VERSION':ver.encode('ascii'),'files/chrome/CODENAME':b'Storm Bridge','CHANGES.txt':notes,'files/chrome/resources/blade-apply-update.ps1':fixedUpdate}
   assert set(changes)<=set(names)
   out=o/(new+'.zip');assert not out.exists();pfx=new+'/'
   with zipfile.ZipFile(out,'x',zipfile.ZIP_DEFLATED,compresslevel=6) as dst:

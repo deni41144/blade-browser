@@ -17,7 +17,7 @@ python verify.py C:\StormBuild C:\StormOut test
 
 ## Классическая ветка
 
-Сценарий bridge.py относится только к 2.3.28. Он использует официальный архив 2.3.27 с зафиксированным SHA-256, поскольку часть файлов опубликованной сборки отличается от прежней ветки main. Сценарий изменяет только меню, VERSION, CODENAME и CHANGES.txt. Подготовьте отдельный чистый каталог вывода с готовым Blade-Storm-Setup-x64.exe.
+Сценарий bridge.py относится только к 2.3.28. Он использует официальный архив 2.3.27 с зафиксированным SHA-256, поскольку часть файлов опубликованной сборки отличается от прежней ветки main. Сценарий изменяет меню, VERSION, CODENAME и CHANGES.txt, а в `files/chrome/resources/blade-apply-update.ps1` подставляет исправленную версию из `classic-blade-apply-update.ps1`: на распакованном движке без `browser\omni.ja` она проверяет встроенные маркеры pinnedOnly и пропускает перепаковку вместо ошибки. Подготовьте отдельный чистый каталог вывода с готовым Blade-Storm-Setup-x64.exe.
 
 ~~~powershell
 gh release download v2.3.27 -R deni41144/blade-browser -p Blade-Patch-v2.3.27.zip -D C:\StormBuild\classic-baseline
