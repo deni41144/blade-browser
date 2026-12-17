@@ -4,7 +4,7 @@
   <a href="https://github.com/deni41144/blade-browser/releases/download/v2.3.28/Blade-Storm-Setup-x64.exe"><img src="assets/storm/download.png" width="360" alt="Скачать установщик Blade Storm для Windows x64"></a>
 </p>
 <p align="center">
-  <strong><a href="https://github.com/deni41144/blade-browser/releases/download/v2.3.28/Blade-Storm-Setup-x64.exe">Скачать для Windows 10 / 11 · x64 · 533 МиБ</a></strong><br>
+  <strong><a href="https://github.com/deni41144/blade-browser/releases/download/v2.3.28/Blade-Storm-Setup-x64.exe">Скачать для Windows 10 / 11 · x64 · 539 МиБ</a></strong><br>
   <a href="https://github.com/deni41144/blade-browser/releases/download/v2.3.28/Blade-Storm-Setup-x64.exe.sha256">SHA-256</a> · <a href="https://github.com/deni41144/blade-browser/releases/tag/v2.3.28">Что нового</a> · <a href="#update">У меня уже есть Blade</a> · <a href="#english">English</a>
 </p>
 
@@ -12,7 +12,13 @@
 
 Выберите обои при установке, а потом откройте **B → Пресеты**. В «Маске» над городом идёт дождь, у «Лунного экспресса» летят лепестки, а в «Зимней полосе» падает снег. Можно оставить любимый фон и сменить только цвет, форму вкладок и материал панели.
 
-[![Новая вкладка Blade Storm: Маска и стеклянные плитки](assets/storm/mask.jpg)](assets/storm/mask.jpg)
+Все четыре встроенных фона пересобраны из отдельных широких иллюстраций в **2880 × 1620**. Поезд, маска, купол собора и лица больше не растянуты из общего кадра.
+
+| [Лунный экспресс](assets/storm/rail.jpg) | [Маска](assets/storm/mask.jpg) |
+|:---:|:---:|
+| [![Новая вкладка: Ночной экспресс](assets/storm/rail.jpg)](assets/storm/rail.jpg) | [![Новая вкладка: Маска](assets/storm/mask.jpg)](assets/storm/mask.jpg) |
+| [Чёрное солнце](assets/storm/umbra.jpg) | [Проводник](assets/storm/soul.jpg) |
+| [![Новая вкладка: Чёрное солнце](assets/storm/umbra.jpg)](assets/storm/umbra.jpg) | [![Новая вкладка: Проводник](assets/storm/soul.jpg)](assets/storm/soul.jpg) |
 
 | [Зимняя полоса](assets/storm/winter.jpg) | [Маска в ASCII](assets/storm/ascii.jpg) |
 |:---:|:---:|
@@ -37,7 +43,7 @@
 
 **Переход на Storm — по желанию.** Установщик создаёт отдельный профиль. История, пароли, расширения и закладки классической Blade автоматически не переносятся. Закладки можно экспортировать в HTML и импортировать в Storm. Выберите для Storm отдельную папку.
 
-**Если Storm уже установлена**, закройте её окна и запустите установщик повторно для восстановления файлов приложения. Существующий профиль останется на месте. У Storm нет автоматического обновления через канал классической Blade. Новые выпуски публикуются в [Releases](https://github.com/deni41144/blade-browser/releases).
+**Если Storm уже установлена**, закройте её окна и запустите новый установщик повторно: он обновит приложение и восемь штатных файлов обоев с превью. Профиль, закладки, настройки, пользовательские обои и остальные файлы остаются на месте. У Storm нет автоматического обновления через канал классической Blade — новые выпуски публикуются в [Releases](https://github.com/deni41144/blade-browser/releases).
 
 <details>
 <summary>Посмотреть установщик и проверить скачанный файл</summary>
@@ -61,7 +67,7 @@ Get-FileHash .\Blade-Storm-Setup-x64.exe -Algorithm SHA256
 
 Blade Storm is a Firefox-based browser for Windows 10 and 11. Pick a wallpaper during setup and use the **B** menu to change site tiles, tab shapes, materials, sound and motion. The installer is in Russian. Storm runs alongside classic Blade and uses a separate profile.
 
-**Classic Blade 2.3.x:** check for updates in the B menu. The 2.3.28 patch adds a link to Storm without switching browsers. Storm does not import the classic profile or use the classic auto-updater. Reinstalling Storm preserves its existing profile.
+**Classic Blade 2.3.x:** check for updates in the B menu. The 2.3.28 patch adds a link to Storm without switching browsers. Storm does not import the classic profile or use the classic auto-updater. Rerun the latest installer to update Storm and its built-in wallpapers while preserving the profile, settings and custom wallpapers.
 
 [Installer sources and test instructions](StormSetup/README.md) · [Release archive](https://github.com/deni41144/blade-browser/releases)
 

@@ -21,6 +21,9 @@ internal sealed class Package {
     internal static readonly string[] Titles = {"Лунный экспресс","Маска","Стрижи","Чёрное солнце","Проводник","Зимняя полоса"};
     internal static readonly string[] Notes = {"Ночная станция   /   Лепестки","Токио   /   Гроза","Авиашоу   /   Облака","Затмение   /   Пепел","Закат   /   Искры","Аэродром   /   Снег"};
     internal static readonly string[] Colors = {"#D6BEFF","#FFA3B9","#9CCFFF","#FFA28E","#FFBD85","#B6D9FF"};
+    // These built-in assets may be refreshed on reinstall; user files and prefs are never touched.
+    internal static readonly string[] Stock = {"profile/chrome/img/bg_ink-rail.webp","profile/chrome/img/bg_ink-tokyo.webp","profile/chrome/img/bg_ink-umbra.webp","profile/chrome/img/bg_ink-soul.webp","profile/chrome/img/blade-previews/scene-ink-rail.webp","profile/chrome/img/blade-previews/scene-ink-tokyo.webp","profile/chrome/img/blade-previews/scene-ink-umbra.webp","profile/chrome/img/blade-previews/scene-ink-soul.webp"};
+    static bool IsStock(string entry){return Array.IndexOf(Stock,entry)>=0;}
     internal static string Registered {
         get { using (var key = Registry.CurrentUser.OpenSubKey(Key)) return key==null ? null : key.GetValue("InstallLocation") as string; }
     }
@@ -83,12 +86,12 @@ internal sealed class Package {
             if(Digest(input)!=Identity.Hash)throw new InvalidDataException("Архив повреждён. Скачайте установщик заново.");
             input.Position=0;cancel.ThrowIfCancellationRequested();
             using(var zip=new ZipArchive(input,ZipArchiveMode.Read)){
-                long total=zip.Entries.Where(e=>!keep||e.FullName.StartsWith("app/",StringComparison.Ordinal)).Sum(e=>e.Length), done=0;
+                long total=zip.Entries.Where(e=>!keep||e.FullName.StartsWith("app/",StringComparison.Ordinal)||IsStock(e.FullName)).Sum(e=>e.Length), done=0;
                 var data=new byte[131072];int prev=-1;
                 foreach(var e in zip.Entries){
                     cancel.ThrowIfCancellationRequested();
                     string dst=Target(stage,e.FullName);bool profile=e.FullName.StartsWith("profile/",StringComparison.Ordinal);
-                    if(keep&&profile)continue;
+                    if(keep&&profile&&!IsStock(e.FullName))continue;
                     Directory.CreateDirectory(Path.GetDirectoryName(dst));
                     using(var source=e.Open())using(var file=new FileStream(dst,FileMode.CreateNew,FileAccess.Write,FileShare.None)){
                         int count;while((count=source.Read(data,0,data.Length))>0){
@@ -131,9 +134,19 @@ internal sealed class Package {
     void Register(){
         if(Testing)return;
         using(var key=Registry.CurrentUser.CreateSubKey(Key)){
-            key.SetValue("DisplayName",Name);key.SetValue("InstallLocation",Root);key.SetValue("DisplayVersion","158.0");
+            key.SetValue("DisplayName",Name);key.SetValue("InstallLocation",Root);key.SetValue("DisplayVersion","158.0.1");
             key.SetValue("Publisher","Blade Creations");key.SetValue("DisplayIcon",Exe+",0");key.SetValue("EstimatedSize",(int)(Identity.Size/1024),RegistryValueKind.DWord);
             key.SetValue("NoModify",1);key.SetValue("NoRepair",1);key.SetValue("UninstallString","\""+At(Helper)+"\"");
+        }
+    }
+    void RefreshStock(string stage,List<string> fresh,List<string> saved){
+        foreach(string entry in Stock){
+            string src=Target(stage,entry);if(!File.Exists(src))continue;
+            string rel=entry.Substring("profile/".Length).Replace('/',Path.DirectorySeparatorChar);
+            string dst=Path.Combine(At("profile"),rel);Directory.CreateDirectory(Path.GetDirectoryName(dst));
+            string bak=Path.Combine(stage,"saved-"+saved.Count);
+            if(File.Exists(dst)){File.Move(dst,bak);saved.Add(bak+"\u0001"+dst);}else fresh.Add(dst);
+            File.Move(src,dst);
         }
     }
     internal string Install(int choice,bool desktop,bool menu){
@@ -142,7 +155,7 @@ internal sealed class Package {
         bool existing=Owned,keep=HasProfile;
         Directory.CreateDirectory(Root);
         string stage=At(".s-"+Guid.NewGuid().ToString("N").Substring(0,10));Directory.CreateDirectory(stage);
-        var moved=new List<string>();var backup=new List<string>();bool complete=false,rollbackOk=true;
+        var moved=new List<string>();var backup=new List<string>();var fresh=new List<string>();var saved=new List<string>();bool complete=false,rollbackOk=true;
         try{
             Expand(stage,keep,choice);cancel.ThrowIfCancellationRequested();change(96,"Завершаем установку");
             if(HasProfile!=keep||Owned!=existing)throw new IOException("Папка изменилась. Повторите установку.");
@@ -156,11 +169,14 @@ internal sealed class Package {
                 }
                 if(name==Helper)File.Move(next,target);else Directory.Move(next,target);moved.Add(name);
             }
+            if(keep)RefreshStock(stage,fresh,saved);
             if(!existing){File.Move(Path.Combine(stage,Tag),At(Tag));moved.Add(Tag);}
             Register();complete=true;
         }finally{
             if(!complete){
                 rollbackOk=false;
+                foreach(string dst in fresh)if(File.Exists(dst))File.Delete(dst);
+                foreach(string pair in saved){int k=pair.IndexOf('\u0001');File.Move(pair.Substring(0,k),pair.Substring(k+1));}
                 moved.Reverse();foreach(string n in moved){if(n==Helper||n==Tag)File.Move(At(n),Path.Combine(stage,n));else Directory.Move(At(n),Path.Combine(stage,n));}
                 foreach(string n in backup){var old=Path.Combine(stage,"old-"+n);if(n==Helper)File.Move(old,At(n));else Directory.Move(old,At(n));}
                 rollbackOk=true;
@@ -169,7 +185,7 @@ internal sealed class Package {
         }
         change(99,"Настраиваем ярлыки");
         try{Link(true,desktop);Link(false,menu);}catch(Exception){return "Не все ярлыки удалось создать. Повторите установку для восстановления.";}
-        return keep?"Ваш профиль и закладки сохранены.":"Стартовые обои: «"+Titles[choice]+"».";
+        return keep?"Профиль, закладки и пользовательские обои сохранены; штатные обои обновлены.":"Стартовые обои: «"+Titles[choice]+"».";
     }
     internal void Remove(){
         CheckRoot();if(!Owned || (!Testing&&!Same(Registered,Root)))throw new IOException("Не найден подтверждённый экземпляр Blade Storm.");
