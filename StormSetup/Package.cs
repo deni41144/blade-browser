@@ -23,7 +23,23 @@ internal sealed class Package {
     internal static readonly string[] Colors = {"#D6BEFF","#FFA3B9","#9CCFFF","#FFA28E","#FFBD85","#B6D9FF"};
     // These built-in assets may be refreshed on reinstall; user files and prefs are never touched.
     internal static readonly string[] Stock = {"profile/chrome/img/bg_ink-rail.webp","profile/chrome/img/bg_ink-tokyo.webp","profile/chrome/img/bg_ink-umbra.webp","profile/chrome/img/bg_ink-soul.webp","profile/chrome/img/blade-previews/scene-ink-rail.webp","profile/chrome/img/blade-previews/scene-ink-tokyo.webp","profile/chrome/img/blade-previews/scene-ink-umbra.webp","profile/chrome/img/blade-previews/scene-ink-soul.webp"};
-    static bool IsStock(string entry){return Array.IndexOf(Stock,entry)>=0;}
+    static readonly Dictionary<string,string> Scripts = new Dictionary<string,string> {
+        {"profile/chrome/JS/BladeHeroClock.uc.js","f078e3104468e2c9b36ff4960d804b432004eb5eadc20b11358403b40ce1bb79"},
+        {"profile/chrome/JS/BladeAppearance.uc.js","9932f0ad81481be2f0fbb2e79d8cd9e2f0a40b47a7fc3ab7300cc014a4f28b41"},
+        {"profile/chrome/JS/BladeThemeEngine.uc.js","b76b4b5ab65faf05d0d2a9346d3de868664afea895281e5b1169d5c7e34d70a7"},
+        {"profile/chrome/JS/BladeMenuPopup.uc.js","46c676e2f7c24abac274c9d577aad028d602ced0138550db2ce6ace494f6d501"}
+    };
+    static bool IsStock(string entry){return Scripts.ContainsKey(entry)||Array.IndexOf(Stock,entry)>=0;}
+    static string FileDigest(string file){SafeDirectory(file);using(var s=File.OpenRead(file))return Digest(s);}
+    static void CheckScript(string dst,string entry,string freshHash){
+        string oldHash;
+        if(!Scripts.TryGetValue(entry,out oldHash)||!File.Exists(dst))return;
+        string hash=FileDigest(dst);
+        if(hash!=oldHash&&hash!=freshHash)throw new IOException("Файл изменён вручную. Сохраните его отдельно: "+dst);
+    }
+    static void UnpackResource(string id,string file){
+        using(var data=Resource(id))using(var output=new FileStream(file,FileMode.CreateNew,FileAccess.Write))data.CopyTo(output);
+    }
     internal static string Registered {
         get { using (var key = Registry.CurrentUser.OpenSubKey(Key)) return key==null ? null : key.GetValue("InstallLocation") as string; }
     }
@@ -70,7 +86,11 @@ internal sealed class Package {
         if(!Testing && Registered!=null&&!Same(Registered,Root))throw new IOException("На компьютере уже есть Storm. Выберите установленную копию.");
         if(Directory.Exists(Root) && !Owned && Directory.EnumerateFileSystemEntries(Root).Any())throw new IOException("Эта папка занята. Выберите пустую папку для Blade Storm.");
         if(Directory.Exists(Root))SafeDirectory(Root);
-        if(HasProfile){SafeDirectory(At("profile"));EnsureClosed(At(@"profile\parent.lock"));}
+        if(HasProfile){
+            foreach(string dir in new[]{"profile",@"profile\chrome",@"profile\chrome\JS",@"profile\chrome\img",@"profile\chrome\img\blade-previews"})
+                if(Directory.Exists(At(dir)))SafeDirectory(At(dir));
+            EnsureClosed(At(@"profile\parent.lock"));
+        }
         if(Directory.Exists(At("app"))){SafeDirectory(At("app"));EnsureClosed(At(@"app\blade.exe"));}
     }
     static string Digest(Stream stream){using(var hash=SHA256.Create())return BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","").ToLowerInvariant();}
@@ -111,6 +131,7 @@ internal sealed class Package {
             File.WriteAllText(prefs,content.Replace(old,Ids[choice]),new UTF8Encoding(false));
         }
         using(var rem=Resource("remove"))using(var output=File.Create(Path.Combine(stage,Helper)))rem.CopyTo(output);
+        UnpackResource("link",Path.Combine(stage,@"app\StormLink.exe"));
         File.WriteAllText(Path.Combine(stage,Tag),Stamp);
     }
     internal string Args {get{return "--no-remote --new-instance --profile \""+At("profile")+"\" about:newtab";}}
@@ -134,16 +155,17 @@ internal sealed class Package {
     void Register(){
         if(Testing)return;
         using(var key=Registry.CurrentUser.CreateSubKey(Key)){
-            key.SetValue("DisplayName",Name);key.SetValue("InstallLocation",Root);key.SetValue("DisplayVersion","158.0.1");
+            key.SetValue("DisplayName",Name);key.SetValue("InstallLocation",Root);key.SetValue("DisplayVersion","158.0.2");
             key.SetValue("Publisher","Blade Creations");key.SetValue("DisplayIcon",Exe+",0");key.SetValue("EstimatedSize",(int)(Identity.Size/1024),RegistryValueKind.DWord);
             key.SetValue("NoModify",1);key.SetValue("NoRepair",1);key.SetValue("UninstallString","\""+At(Helper)+"\"");
         }
     }
     void RefreshStock(string stage,List<string> fresh,List<string> saved){
-        foreach(string entry in Stock){
+        foreach(string entry in Stock.Concat(Scripts.Keys)){
             string src=Target(stage,entry);if(!File.Exists(src))continue;
             string rel=entry.Substring("profile/".Length).Replace('/',Path.DirectorySeparatorChar);
             string dst=Path.Combine(At("profile"),rel);Directory.CreateDirectory(Path.GetDirectoryName(dst));
+            if(Scripts.ContainsKey(entry))CheckScript(dst,entry,FileDigest(src));
             string bak=Path.Combine(stage,"saved-"+saved.Count);
             if(File.Exists(dst)){File.Move(dst,bak);saved.Add(bak+"\u0001"+dst);}else fresh.Add(dst);
             File.Move(src,dst);
@@ -171,7 +193,9 @@ internal sealed class Package {
             }
             if(keep)RefreshStock(stage,fresh,saved);
             if(!existing){File.Move(Path.Combine(stage,Tag),At(Tag));moved.Add(Tag);}
-            Register();complete=true;
+            bool freshRegistration=!Testing&&!BrowserRegistration.Check(Registry.CurrentUser,Root);
+            if(!Testing)BrowserRegistration.Add(Registry.CurrentUser,Root);
+            try{Register();complete=true;}catch{if(freshRegistration)BrowserRegistration.Remove(Registry.CurrentUser,Root);throw;}
         }finally{
             if(!complete){
                 rollbackOk=false;
@@ -187,11 +211,55 @@ internal sealed class Package {
         try{Link(true,desktop);Link(false,menu);}catch(Exception){return "Не все ярлыки удалось создать. Повторите установку для восстановления.";}
         return keep?"Профиль, закладки и пользовательские обои сохранены; штатные обои обновлены.":"Стартовые обои: «"+Titles[choice]+"».";
     }
+    // Hotfix only for the published 158.0.1 install. All inputs are checked before changing a file.
+    internal void Repair(RegistryKey hive){
+        CheckRoot();
+        if(!Owned||!HasProfile||(!Testing&&!Same(Registered,Root))||FileDigest(Exe)!="32576a09128c322526669e1dc5f14cece5bec4fe9c96c5db487e964c95b9d017")
+            throw new IOException("Не найдена установленная Blade Storm 158.0. Используйте полный установщик.");
+        bool first=!BrowserRegistration.Check(hive,Root);
+        var items=new Dictionary<string,string>();
+        foreach(string script in Scripts.Keys)items.Add(script,Path.GetFileName(script));
+        items.Add(Helper,"remove");items.Add("app/StormLink.exe","link");
+        var files=new List<string>();
+        foreach(var pair in items){
+            string path=At(pair.Key),hash;
+            using(var data=Resource(pair.Value))hash=Digest(data);
+            if(File.Exists(path)&&FileDigest(path)==hash)continue;
+            if(Scripts.ContainsKey(pair.Key)){
+                if(!File.Exists(path))throw new IOException("Отсутствует файл: "+path);
+                CheckScript(path,pair.Key,hash);
+            }else if(pair.Key==Helper){
+                if(FileDigest(path)!="f930b51d68cbb22e0d2992deacef2c0696685413acbe511220ab00f0b0ff22d1")throw new IOException("Неподдерживаемая версия мастера. Используйте полный установщик.");
+            }else if(File.Exists(path))throw new IOException("Неизвестный обработчик: "+path);
+            files.Add(pair.Key);
+        }
+        var backup=At("Storm-backup-"+Guid.NewGuid().ToString("N").Substring(0,10));
+        var changed=new List<string>();
+        if(files.Count!=0)Directory.CreateDirectory(backup);
+        try{
+            foreach(string entry in files){
+                string file=At(entry),saved=Path.Combine(backup,Path.GetFileName(file)),next=saved+".new";
+                UnpackResource(items[entry],next);
+                if(File.Exists(file))File.Replace(next,file,saved);else File.Move(next,file);
+                changed.Add(entry);
+            }
+            BrowserRegistration.Add(hive,Root);
+            if(!Testing)using(var k=hive.OpenSubKey(Key,true))k.SetValue("DisplayVersion","158.0.2");
+        }catch{
+            changed.Reverse();
+            foreach(string entry in changed){
+                string file=At(entry),saved=Path.Combine(backup,Path.GetFileName(file));
+                if(File.Exists(saved))File.Replace(saved,file,null);else File.Delete(file);
+            }
+            if(first)BrowserRegistration.Remove(hive,Root);
+            throw;
+        }
+    }
     internal void Remove(){
         CheckRoot();if(!Owned || (!Testing&&!Same(Registered,Root)))throw new IOException("Не найден подтверждённый экземпляр Blade Storm.");
         change(10,"Удаляем файлы приложения");
         Clean(At("app"));change(90,"Убираем ярлыки");Link(true,false);Link(false,false);
-        if(!Testing)Registry.CurrentUser.DeleteSubKey(Key,false);
+        if(!Testing){BrowserRegistration.Remove(Registry.CurrentUser,Root);Registry.CurrentUser.DeleteSubKey(Key,false);}
         // Keep ownership stamp and profile for a later installation. The running
         // maintenance executable is retained alongside the profile.
         if(Testing)File.Delete(At(Helper));

@@ -115,7 +115,16 @@ internal sealed class Wizard {
             if(!created)return 2;
             try{
                 var app=new Application();
-#if UNINSTALL
+#if REPAIR
+                string root=Package.Registered;
+                if(String.IsNullOrEmpty(root))throw new InvalidOperationException("Установите Blade Storm для текущего пользователя.");
+                if(MessageBox.Show("Закройте Blade Storm. Исправить часы, погодные эффекты и добавить браузер в список Windows?\n\n"+root+"\n\nПриложение по умолчанию не изменится.","Blade Storm · 158.0.2",MessageBoxButton.OKCancel,MessageBoxImage.Information)!=MessageBoxResult.OK)return 2;
+                new Package(root,null,CancellationToken.None).Repair(Microsoft.Win32.Registry.CurrentUser);
+                if(MessageBox.Show("Патч установлен. Открыть параметры Windows для выбора Blade Storm?","Blade Storm",MessageBoxButton.YesNo,MessageBoxImage.Information)==MessageBoxResult.Yes){
+                    using(var shell=System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("ms-settings:defaultapps?registeredAppUser=Blade%20Storm"){UseShellExecute=true})){}
+                }
+                return 0;
+#elif UNINSTALL
                 return app.Run(new Wizard(true,false).win);
 #else
                 return app.Run(new Wizard(false,false).win);
