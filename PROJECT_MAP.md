@@ -1,3 +1,7 @@
+## Storm 158.0.3 · Единый Setup и витрина GitHub
+
+Единый мастер (`StormSetup/Package.cs`, `Wizard.cs`, `Storm.xaml`, `pack.py`, `compile.py`) поддерживает чистую установку и обновление Storm 158.0.1/2 с сохранением профиля, бэкапом и откатом. Обновлён [README.md](README.md) и ассеты в `assets/storm/showcase/`. Артефакт: `F:/ai-work/results/blade-storm-158.0.3/Blade-Storm-Setup-x64.exe`.
+
 ## Storm 158.0.2 · Windows
 
 [Сборка и ремонт](StormSetup/README.md): pack.py накладывает storm_ui.py на чистый шаблон 158.0.1. compile.py выпускает полный мастер и отдельный Fix. BrowserRegistration.cs регистрирует только кандидата в HKCU, StormLink.cs открывает HTTP(S) и HTML в профиле Storm. Проверки: Verify.cs и VerifyFix.cs. Классический канал не используется.

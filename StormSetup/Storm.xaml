@@ -42,16 +42,16 @@
           <TextBlock x:Name="Headline" Text="Blade Storm" FontFamily="Segoe UI Semibold" FontSize="43" Margin="-2,4,0,5"/>
           <TextBlock x:Name="Intro" Style="{StaticResource Hint}" Text="Установка для текущего пользователя. У браузера будет отдельный профиль со своими закладками и настройками."/>
           <StackPanel x:Name="Options" Margin="0,25,0,0">
-            <Grid><TextBlock Style="{StaticResource Label}" Text="Стартовые обои"/><TextBlock x:Name="Current" FontSize="13" Foreground="{DynamicResource Tint}" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+            <StackPanel x:Name="Scenes"><Grid><TextBlock Style="{StaticResource Label}" Text="Стартовые обои"/><TextBlock x:Name="Current" FontSize="13" Foreground="{DynamicResource Tint}" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
             <UniformGrid x:Name="Thumbs" Columns="6" Rows="1" Margin="-3,10,-3,0" Height="58"/>
-            <TextBlock x:Name="Existing" Margin="0,8,0,0" Visibility="Collapsed" Style="{StaticResource Hint}" Text="Сохраним ваши обои, закладки и настройки."/>
+            </StackPanel><TextBlock x:Name="Existing" Margin="0,8,0,0" Visibility="Collapsed" Style="{StaticResource Hint}" Text="Сохраним ваши настройки, закладки, расширения и личные обои. Заменённые файлы останутся в резервной копии в папке Storm."/>
             <TextBlock Style="{StaticResource Label}" Text="Папка установки" Margin="0,22,0,10"/>
             <Grid Height="43"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <Border CornerRadius="8" Background="#1C1E27" BorderBrush="#363946" BorderThickness="1"><TextBox x:Name="Folder" AutomationProperties.Name="Папка установки" Background="Transparent" BorderThickness="0" VerticalContentAlignment="Center" Padding="11,0" Foreground="#ECECF2" CaretBrush="White" FontSize="13" IsReadOnly="True"/></Border>
               <Button x:Name="Change" Grid.Column="1" Content="Изменить" Margin="9,0,0,0" BorderBrush="#393B49"/>
             </Grid>
             <TextBlock x:Name="Space" Margin="0,7,0,0" FontSize="13" Foreground="#999EAF"/>
-            <StackPanel Orientation="Horizontal" Margin="0,24,0,0"><CheckBox x:Name="Desktop" Content="Ярлык на рабочем столе" Margin="0,0,23,0" IsChecked="True"/><CheckBox x:Name="Menu" Content="В меню «Пуск»" IsChecked="True"/></StackPanel>
+            <StackPanel x:Name="Shortcuts" Orientation="Horizontal" Margin="0,24,0,0"><CheckBox x:Name="Desktop" Content="Ярлык на рабочем столе" Margin="0,0,23,0" IsChecked="True"/><CheckBox x:Name="Menu" Content="В меню «Пуск»" IsChecked="True"/></StackPanel>
           </StackPanel>
           <StackPanel x:Name="Status" Visibility="Collapsed" Margin="0,66,0,0">
             <TextBlock x:Name="Percent" Foreground="{DynamicResource Tint}" FontFamily="Segoe UI Light" FontSize="64"/>
@@ -62,7 +62,7 @@
         <StackPanel VerticalAlignment="Bottom">
           <TextBlock x:Name="Alert" Foreground="#FFB6BC" Margin="0,0,0,11" TextWrapping="Wrap" MaxHeight="58" FontSize="13"/>
           <Border Height="1" Background="#2C2E39" Margin="0,0,0,20"/>
-          <Grid><StackPanel VerticalAlignment="Center" x:Name="Specs"><TextBlock Text="Windows 10 / 11   ·   x64" FontFamily="Segoe UI Semibold" FontSize="13"/><TextBlock Text="Версия 158.0" FontSize="12" Foreground="#9FA3B6" Margin="0,4,0,0"/></StackPanel>
+          <Grid><StackPanel VerticalAlignment="Center" x:Name="Specs"><TextBlock Text="Windows 10 / 11   ·   x64" FontFamily="Segoe UI Semibold" FontSize="13"/><TextBlock Text="Версия 158.0.3" FontSize="12" Foreground="#9FA3B6" Margin="0,4,0,0"/></StackPanel>
             <Button x:Name="Go" Background="{DynamicResource Tint}" Foreground="#17121E" Width="216" Height="54" Padding="12,9" HorizontalAlignment="Right" FontSize="16" FontFamily="Segoe UI Semibold" IsDefault="True"><StackPanel Orientation="Horizontal"><TextBlock x:Name="ActionText" Text="Установить"/><Path Data="M0,7L18,7 M11,0L18,7 11,14" Stroke="#17121E" StrokeThickness="1.8" StrokeLineJoin="Round" Margin="18,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
           </Grid>
         </StackPanel>

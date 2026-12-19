@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.IO.Compression;
 using System;
 using System.Reflection;
 using System.IO;
@@ -21,31 +23,116 @@ class Verify {
   Console.WriteLine(n+" rendered");
  }
  static object New(string p,CancellationToken token){return Create(package,p,new Action<int,string>((v,msg)=>{if(v==1||v==96)Console.WriteLine(msg);}),token,true);}
- static void Test(string path){
-  Directory.CreateDirectory(path);string guest=Path.Combine(path,"foreign.txt");File.WriteAllText(guest,"keep");var obj=New(path,CancellationToken.None);
-  try{Call(obj,"Install",0,true,true);throw new Exception("accepted foreign directory");}catch(TargetInvocationException e){Demand(e.InnerException is IOException,"wrong validation");}
-  Demand(File.ReadAllText(guest)=="keep","foreign files");string root=Path.Combine(path,"S");
-  var stop=new CancellationTokenSource();var cancel=Create(package,root,new Action<int,string>((v,msg)=>{if(v>=8)stop.Cancel();}),stop.Token,true);
-  try{Call(cancel,"Install",0,true,true);throw new Exception("cancel ignored");}catch(TargetInvocationException e){Demand(e.InnerException is OperationCanceledException,"unexpected cancellation error: "+e.InnerException);}
-  Demand(!Directory.EnumerateFileSystemEntries(root).Any(),"cancel left partial installation");stop.Dispose();Console.WriteLine("Cancel and occupied folder OK");
-  obj=New(root,CancellationToken.None);Console.WriteLine(Call(obj,"Install",1,true,true));string profile=Path.Combine(root,"profile"),prefs=Path.Combine(profile,"prefs.js"),exe=Path.Combine(root,@"app\blade.exe"),link=Path.Combine(root,@"mock-desktop\Blade Storm.lnk");
-  Demand(File.Exists(link)&&File.Exists(exe)&&File.ReadAllText(prefs).Contains("ink-tokyo"),"install assets");
-  Demand(StockSha(Path.Combine(profile,"chrome","img","bg_ink-tokyo.webp"))=="7784c94a64782162e4240b940e9e4074a0dbde7cdbbb5f23714eacf19fcc91ca","HD wallpaper in template");
-  Demand(Directory.GetFiles(profile,"*",SearchOption.AllDirectories).Length==923,"count");
-  using(var h=SHA256.Create())using(var f=File.OpenRead(exe))Demand(BitConverter.ToString(h.ComputeHash(f)).Replace("-",String.Empty).ToLowerInvariant()=="32576a09128c322526669e1dc5f14cece5bec4fe9c96c5db487e964c95b9d017","binary");
-  File.WriteAllText(Path.Combine(profile,"sample.txt"),"stay");string settings=File.ReadAllText(prefs)+"\n// QA bookmark marker";File.WriteAllText(prefs,settings);
-  string stock=Path.Combine(profile,"chrome","img","bg_ink-rail.webp"),preview=Path.Combine(profile,"chrome","img","blade-previews","scene-ink-rail.webp"),customDir=Path.Combine(profile,"chrome","img","custom");
-  Directory.CreateDirectory(customDir);File.WriteAllText(Path.Combine(customDir,"keep.txt"),"stay");File.WriteAllText(stock,"old-stock");File.WriteAllText(preview,"old-preview");
-  using(var file=File.Open(Path.Combine(profile,"parent.lock"),FileMode.Create,FileAccess.ReadWrite,FileShare.None)){
-    try{Call(obj,"Install",4,false,false);throw new Exception("lock ignored");}catch(TargetInvocationException e){Demand(e.InnerException is IOException,"lock failure");}}
-  File.Delete(Path.Combine(profile,"parent.lock"));Console.WriteLine(Call(obj,"Install",4,false,true));Demand(!File.Exists(link)&&File.ReadAllText(prefs)==settings&&File.Exists(exe),"reinstall");
-  Demand(StockSha(stock)=="fe1c32e57c5e46c8641af8ae11a103c164d3dc667c18c291c5b1353050197998"&&StockSha(preview)=="b657c7479c3524566c27146002d0d6fdbc70a61b623d14423fdc3ca11da28b1d","stock wallpaper refresh");
-  Demand(File.ReadAllText(Path.Combine(profile,"sample.txt"))=="stay"&&File.ReadAllText(Path.Combine(customDir,"keep.txt"))=="stay","user files kept on refresh");
-  Call(obj,"Remove");Demand(File.ReadAllText(prefs)==settings&&File.ReadAllText(Path.Combine(profile,"sample.txt"))=="stay"&&!File.Exists(exe)&&!File.Exists(Path.Combine(root,@"mock-menu\Blade Storm.lnk")),"uninstall");Console.WriteLine("PASS install, locked profile, reinstall, shortcuts, uninstall, profile");
+ const string JS="profile/chrome/JS/BladeAppearance.uc.js", CSS="profile/chrome/CSS/BladeFolders.css";
+ const string Version="profile/chrome/VERSION", Engine="app/blade.exe";
+ static void Reject<T>(Action attempt,string name) where T:Exception {
+  try { attempt(); }
+  catch(TargetInvocationException e) { if(e.InnerException is T)return; throw; }
+  throw new Exception("Expected refusal: "+name);
+ }
+ static void Put(string root,string name,string text){
+  var path=Path.Combine(root,name);
+  Directory.CreateDirectory(Path.GetDirectoryName(path));
+  File.WriteAllText(path,text);
+ }
+ static void Check(string root,Dictionary<string,string> hashes){
+  foreach(var file in hashes)Demand(StockSha(Path.Combine(root,file.Key))==file.Value,"File mismatch: "+file.Key);
+ }
+ static Dictionary<string,string> Expected(){
+  var hashes=new Dictionary<string,string>{{Engine,"32576a09128c322526669e1dc5f14cece5bec4fe9c96c5db487e964c95b9d017"}};
+  using(var stream=lib.GetManifestResourceStream("payload"))
+  using(var zip=new ZipArchive(stream,ZipArchiveMode.Read))
+  using(var hash=SHA256.Create()){
+   foreach(string name in new[]{JS,CSS,Version,"profile/chrome/img/bg_ink-rail.webp","profile/chrome/img/blade-previews/scene-ink-rail.webp"}){
+    var entry=zip.GetEntry(name);
+    Demand(entry!=null && entry.Length>0,"Missing payload: "+name);
+    using(var file=entry.Open())hashes.Add(name,BitConverter.ToString(hash.ComputeHash(file)).Replace("-","").ToLowerInvariant());
+   }
+  }
+  return hashes;
+ }
+ static void CheckVersion(string root){
+  foreach(string name in new[]{".storm-version",Version})
+   Demand(File.ReadAllText(Path.Combine(root,name)).Trim()=="158.0.3","Wrong version: "+name);
+ }
+ static void Test(){
+  Demand(Path.GetFullPath(dir).TrimEnd('\\')==Path.GetTempPath().TrimEnd('\\'),"Expected private TEMP");
+  string foreign=Path.Combine(dir,"F"),root=Path.Combine(dir,"S");
+  Demand(!Directory.Exists(foreign)&&!Directory.Exists(root),"Test directories already exist");
+  var expected=Expected();
+  Put(foreign,"foreign.txt","keep");
+  Reject<IOException>(()=>Call(New(foreign,CancellationToken.None),"Install",0,false,false),"occupied directory");
+  Reject<IOException>(()=>Call(New(foreign,CancellationToken.None),"Update"),"unrecognized directory");
+  Demand(Directory.GetFileSystemEntries(foreign).Length==1 && File.ReadAllText(Path.Combine(foreign,"foreign.txt"))=="keep","Foreign directory changed");
+  using(var stop=new CancellationTokenSource()){
+   var cancel=Create(package,root,new Action<int,string>((v,msg)=>{if(v>=8)stop.Cancel();}),stop.Token,true);
+   Reject<OperationCanceledException>(()=>Call(cancel,"Install",0,false,false),"cancel");
+  }
+  Demand(!Directory.Exists(root)||!Directory.EnumerateFileSystemEntries(root).Any(),"Partial installation after cancellation");
+  Console.WriteLine("PASS occupied/foreign directory refusal, cancellation");
+
+  Call(New(root,CancellationToken.None),"Install",1,true,true);
+  Check(root,expected);
+  CheckVersion(root);
+  string prefs=Path.Combine(root,"profile/prefs.js");
+  string desktop=Path.Combine(root,"mock-desktop/Blade Storm.lnk"),menu=Path.Combine(root,"mock-menu/Blade Storm.lnk");
+  Demand(File.Exists(desktop)&&File.Exists(menu)&&File.ReadAllText(prefs).Contains("ink-tokyo"),"New installation assets");
+  Console.WriteLine("PASS fresh 158.0.3: engine, wallpaper, shortcuts, chrome JS/CSS and VERSION");
+
+  // Synthetic 158.0.2, with the authentic ownership stamp, helper and engine.
+  Put(root,".storm-version","158.0.2");
+  Put(root,Version,"158.0.2\n");
+  Put(root,JS,"// old BladeAppearance 158.0.2");
+  File.Delete(Path.Combine(root,CSS));
+  Put(root,"profile/chrome/img/bg_ink-rail.webp","old-stock");
+  Put(root,"profile/chrome/img/blade-previews/scene-ink-rail.webp","old-preview");
+  File.AppendAllText(prefs,"\r\nuser_pref(\"qa.custom\", \"Тест\");\r\n");
+  var personal=new Dictionary<string,string>{{"profile/prefs.js",StockSha(prefs)}};
+  foreach(string name in new[]{"profile/user.js","profile/places.sqlite","profile/cookies.sqlite","profile/sessionstore.jsonlz4",
+                              "profile/storage/default/qa/fixture.bin","profile/chrome/JS/QA-local.uc.js","profile/chrome/img/custom/keep.webp"}){
+   Put(root,name,"QA only\0"+name+"\r\n");
+   personal.Add(name,StockSha(Path.Combine(root,name)));
+  }
+  var before=new Dictionary<string,string>(personal);
+  foreach(string name in expected.Keys.Concat(new[]{".storm-install",".storm-version","Remove Storm.exe"}))
+   if(name!=CSS)before.Add(name,StockSha(Path.Combine(root,name)));
+  string locked=Path.Combine(root,"profile/parent.lock");
+  using(File.Open(locked,FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None))
+   Reject<IOException>(()=>Call(New(root,CancellationToken.None),"Update"),"profile lock");
+  File.Delete(locked);
+  Check(root,before);
+  Reject<IOException>(()=>Call(New(root,CancellationToken.None),"Install",0,false,false),"install over existing Storm");
+  Check(root,before);
+  Console.WriteLine("PASS profile lock and accidental reinstall refused");
+
+  bool injected=false;
+  var interrupted=Create(package,root,new Action<int,string>((v,msg)=>{
+   if(v==97){injected=true;throw new IOException("QA pre-commit fault");}
+  }),CancellationToken.None,true);
+  Reject<IOException>(()=>Call(interrupted,"Update"),"pre-commit fault");
+  Demand(injected&&!File.Exists(Path.Combine(root,CSS)),"No rollback of added CSS");
+  Check(root,before);
+  Console.WriteLine("PASS interrupted update rolled back");
+
+  // Released 158.0.2 did not create this marker. Keep chrome/VERSION and the owner stamp.
+  File.Delete(Path.Combine(root,".storm-version"));
+  Call(New(root,CancellationToken.None),"Update");
+  Check(root,expected);
+  CheckVersion(root);
+  Check(root,personal);
+  Demand(File.Exists(desktop)&&File.Exists(menu),"Lost mock shortcuts");
+  Demand(Directory.EnumerateDirectories(root,"Storm-backup-*").Any(b=>File.Exists(Path.Combine(b,JS))&&StockSha(Path.Combine(b,JS))==before[JS]),"Missing original JS backup");
+  Console.WriteLine("PASS synthetic 158.0.2 -> 158.0.3: JS replaced, CSS added, VERSION, backup and {0} personal fixtures",personal.Count);
+  Call(New(root,CancellationToken.None),"Remove");
+  Check(root,personal);
+  Demand(!File.Exists(Path.Combine(root,Engine))&&!File.Exists(desktop)&&!File.Exists(menu),"Uninstall");
+  Console.WriteLine("PASS test removal preserved profile");
  }
  [STAThread] static int Main(string[] a){try{
-  dir=a[1];lib=Assembly.LoadFile(Path.GetFullPath(a[0]));wizard=lib.GetType("Wizard");package=lib.GetType("Package");var app=new Application();
-  if(a.Length>2&&a[2]=="test"){Test(Path.Combine(Path.GetDirectoryName(dir),Guid.NewGuid().ToString("N").Substring(0,3)));return 0;}
+  dir=a[1];lib=Assembly.LoadFile(Path.GetFullPath(a[0]));package=lib.GetType("Package",true);
+  if(a.Length==3&&a[2]=="test"){Test();return 0;}
+  Demand(a.Length==2,"Unknown mode");
+  wizard=lib.GetType("Wizard");var app=new Application();
   object view=Create(wizard,false,true);var win=(Window)wizard.GetField("win",flags).GetValue(view);Call(view,"SetFolder",@"C:\Apps\Blade Storm");Render(win,"Setup");
   ((Button)((Panel)win.FindName("Thumbs")).Children[1]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Demand(((TextBlock)win.FindName("SceneName")).Text=="Маска","scene click");Render(win,"SetupMask");Call(view,"Update",64,"Распаковываем браузер");Render(win,"Progress");Call(view,"Done","Стартовые обои: «Маска».");Render(win,"Done");return 0;
  }catch(Exception e){Console.Error.WriteLine(e.GetBaseException());return 1;}}

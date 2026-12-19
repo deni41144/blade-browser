@@ -16,16 +16,17 @@ using Forms=System.Windows.Forms;
 [assembly: AssemblyTitle("Blade Storm")]
 [assembly: AssemblyProduct("Blade Storm")]
 [assembly: AssemblyCompany("Blade Creations")]
-[assembly: AssemblyVersion("158.0.0.0")]
-[assembly: AssemblyFileVersion("158.0.0.0")]
+[assembly: AssemblyVersion("158.0.3.0")]
+[assembly: AssemblyFileVersion("158.0.3.0")]
 
 internal sealed class Wizard {
     internal readonly Window win;
     readonly Button[] cards = new Button[6];
     readonly CancellationTokenSource source=new CancellationTokenSource();
     internal readonly bool remove;
+    readonly bool previewOnly;
     int chosen;
-    bool running,finished,finishing,stop;
+    bool upgrade,running,finished,finishing,stop;
     string root;
     T Get<T>(string id) where T:FrameworkElement {return (T)win.FindName(id);}
     void Text(string id,string value){Get<TextBlock>(id).Text=value;}
@@ -50,15 +51,21 @@ internal sealed class Wizard {
     }
     internal void SetFolder(string path){
         root=path;var f=Get<TextBox>("Folder");f.Text=path;f.ToolTip=path;f.CaretIndex=f.Text.Length;f.ScrollToEnd();
-        bool existing=File.Exists(Path.Combine(root,".storm-install")),keep=existing && Directory.Exists(Path.Combine(root,"profile"));
-        Get<FrameworkElement>("Thumbs").IsEnabled=!keep;
-        Show("Existing",keep);Text("Current",keep?"Сохранить мои":Package.Titles[chosen]);
-        Text("ActionText",existing?"Переустановить":"Установить");
-        Text("Space","Для установки нужно 765 МБ свободного места");Text("Alert","");
+        bool keep=false;upgrade=false;Text("Alert","");
+        if(!previewOnly)try{
+            var package=new Package(path,null,CancellationToken.None);
+            upgrade=package.IsUpgrade;
+            keep=upgrade || (package.Owned && package.HasProfile);
+        }catch(Exception error){Text("Alert",error.Message);}
+        Show("Scenes",!keep);Show("Existing",keep);Show("Shortcuts",!upgrade);
+        Text("Headline",upgrade?"Обновить Storm?":"Blade Storm");
+        Text("Intro",upgrade?"Закройте Storm. Обновим браузер и встроенное оформление до "+Identity.Version+". Ярлыки останутся прежними.":"Установка для текущего пользователя. У Storm будет отдельный профиль с закладками и настройками.");
+        Text("ActionText",upgrade?"Обновить":"Установить");
+        Text("Space","Нужно свободного места: "+((Identity.Size+33554432+1048575)/1048576)+" МБ");
     }
     void Drag(object sender,MouseButtonEventArgs e){if(e.ChangedButton==MouseButton.Left && e.LeftButton==MouseButtonState.Pressed)win.DragMove();}
     internal Wizard(bool uninstall,bool preview){
-        remove=uninstall;
+        remove=uninstall;previewOnly=preview;
         using(var r=Package.Resource("view"))win=(Window)XamlReader.Load(r);
         win.Icon=ImageFrom("mark");win.Title=remove?"Удаление Blade Storm":"Установка Blade Storm";
         if(!preview){double scale=Math.Min(1,Math.Min((SystemParameters.WorkArea.Width-16)/1000,(SystemParameters.WorkArea.Height-16)/652));win.Width=1000*scale;win.Height=652*scale;}
@@ -72,12 +79,12 @@ internal sealed class Wizard {
         Scene(0);SetFolder(preview?@"C:\Users\Denis\AppData\Local\Programs\Blade Storm":Package.DefaultPath);
         if(remove){root=Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);Text("Headline","Удалить Storm?");Text("Intro","Удалим браузер и его ярлыки. Закладки, историю и настройки оставим в папке профиля.");Show("Options",false);Show("Status",true);Text("Percent","Профиль");Text("Stage",Path.Combine(root,"profile"));Text("ActionText","Удалить");}
         else if(!preview && Package.Registered!=null)Get<Button>("Change").IsEnabled=false;
-        Get<Button>("Change").Click+=delegate{
+        if(!preview)Get<Button>("Change").Click+=delegate{
             using(var picker=new Forms.FolderBrowserDialog{Description="Выберите папку. В ней будет создана отдельная папка Blade Storm.",ShowNewFolderButton=true}){
-                if(picker.ShowDialog()==Forms.DialogResult.OK){var folder=picker.SelectedPath;SetFolder(String.Equals(Path.GetFileName(folder),"Blade Storm",StringComparison.OrdinalIgnoreCase)?folder:Path.Combine(folder,"Blade Storm"));}
+                if(picker.ShowDialog()==Forms.DialogResult.OK)try{var folder=picker.SelectedPath;SetFolder(new Package(folder,null,CancellationToken.None).IsUpgrade||String.Equals(Path.GetFileName(folder),"Blade Storm",StringComparison.OrdinalIgnoreCase)?folder:Path.Combine(folder,"Blade Storm"));}catch(Exception ex){Text("Alert",ex.Message);}
             }
         };
-        Get<Button>("Go").Click+=delegate{Run();};
+        if(!preview)Get<Button>("Go").Click+=delegate{Run();};
         Get<FrameworkElement>("Bar").MouseLeftButtonDown+=Drag;Get<FrameworkElement>("Art").MouseLeftButtonDown+=Drag;
         Get<Button>("Min").Click+=delegate{win.WindowState=WindowState.Minimized;};Get<Button>("Close").Click+=delegate{win.Close();};
         win.PreviewKeyDown+=delegate(object sender,KeyEventArgs e){if(e.Key==Key.Escape){e.Handled=true;win.Close();}};
@@ -85,13 +92,13 @@ internal sealed class Wizard {
         win.Closed+=delegate{source.Dispose();};
     }
     internal void Update(int value,string stage){
-        Show("Options",false);Show("Status",true);Text("Headline",remove?"Удаление":"Установка");Text("Intro",remove?"Сохраняем ваш профиль на этом компьютере.":"Можно свернуть окно. Мы сообщим, когда всё будет готово.");
+        Show("Options",false);Show("Status",true);Text("Headline",remove?"Удаление":upgrade?"Обновление":"Установка");Text("Intro",remove?"Сохраняем ваш профиль на этом компьютере.":"Можно свернуть окно. Мы сообщим, когда всё будет готово.");
         Text("Percent",value+"%");Get<Border>("Fill").Width=462*value/100.0;Text("Stage",stage);
         finishing=remove||value>=96;Show("Go",!finishing);Text("ActionText","Отменить");
     }
     internal void Done(string message){
         finished=true;Show("Options",false);Show("Status",true);Show("Go",true);Text("Alert","");
-        Text("Headline",remove?"Storm удалён":"Всё готово");Text("Intro",remove?"Закладки, история и настройки остались на компьютере.":"Браузер установлен. Обои, плитки и звук можно менять в меню B на панели браузера.");
+        Text("Headline",remove?"Storm удалён":"Всё готово");Text("Intro",remove?"Закладки, история и настройки остались на компьютере.":upgrade?"Storm обновлён. Ваши данные и настройки сохранены.":"Браузер установлен. Обои, плитки и звук можно менять в меню B на панели браузера.");
         Text("Percent","100%");Get<Border>("Fill").Width=462;Text("Stage",message);Text("ActionText",remove?"Закрыть":"Открыть Blade");
     }
     async void Run(){
@@ -101,7 +108,7 @@ internal sealed class Wizard {
         running=true;Text("Alert","");Update(0,"Подготовка…");
         try{
             var pkg=new Package(root,(n,msg)=>win.Dispatcher.Invoke(new Action(()=>Update(n,msg))),source.Token);
-            string note=await Task.Run(()=>{if(remove){pkg.Remove();return "Ваши данные сохранены.";}return pkg.Install(chosen,desk,menu);});
+            string note=await Task.Run(()=>{if(remove){pkg.Remove();return "Ваши данные сохранены.";}return upgrade?pkg.Update():pkg.Install(chosen,desk,menu);});
             Done(note);
         }catch(OperationCanceledException){stop=true;}
         catch(Exception ex){
@@ -115,16 +122,7 @@ internal sealed class Wizard {
             if(!created)return 2;
             try{
                 var app=new Application();
-#if REPAIR
-                string root=Package.Registered;
-                if(String.IsNullOrEmpty(root))throw new InvalidOperationException("Установите Blade Storm для текущего пользователя.");
-                if(MessageBox.Show("Закройте Blade Storm. Исправить часы, погодные эффекты и добавить браузер в список Windows?\n\n"+root+"\n\nПриложение по умолчанию не изменится.","Blade Storm · 158.0.2",MessageBoxButton.OKCancel,MessageBoxImage.Information)!=MessageBoxResult.OK)return 2;
-                new Package(root,null,CancellationToken.None).Repair(Microsoft.Win32.Registry.CurrentUser);
-                if(MessageBox.Show("Патч установлен. Открыть параметры Windows для выбора Blade Storm?","Blade Storm",MessageBoxButton.YesNo,MessageBoxImage.Information)==MessageBoxResult.Yes){
-                    using(var shell=System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("ms-settings:defaultapps?registeredAppUser=Blade%20Storm"){UseShellExecute=true})){}
-                }
-                return 0;
-#elif UNINSTALL
+#if UNINSTALL
                 return app.Run(new Wizard(true,false).win);
 #else
                 return app.Run(new Wizard(false,false).win);
