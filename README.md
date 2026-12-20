@@ -131,7 +131,7 @@ Get-FileHash .\Blade-Storm-Setup-x64.exe -Algorithm SHA256
 Ожидаемый хеш для **Storm 158.0.5**:
 
 ```text
-1CC0B4D7441E45CC8FD36065019A3B615AF68D301FCC5E7128BAA786D8493B5E
+E1E75EA9F5792078A987C5C37D8E6EDA30CFDD2AE534A287854F345716F0DC46
 ```
 
 Сравните его с [`Blade-Storm-Setup-x64.exe.sha256`](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.5/Blade-Storm-Setup-x64.exe.sha256). Если суммы не совпадают, не запускайте файл.
@@ -155,7 +155,7 @@ Get-FileHash .\Blade-Storm-Setup-x64.exe -Algorithm SHA256
 
 Blade Storm is a Firefox 158-based Windows browser featuring **Blade Studio**, **16 new 2560 × 1440 wallpaper + theme editions** (*Vesper*, *Military*, *Sanguine*, *Ukrainian*), **24 tile packs**, **16 UI fonts** (including *Press Start 2P*), live effect previews, **Blade Island** media covers, an Eco / Gaming resource limiter, and built-in GitHub release checks.
 
-- **Unsigned installer:** Verify SHA-256 (`1cc0b4d7441e45cc8fd36065019a3b615af68d301fcc5e7128baa786d8493b5e`) before running. Needs ~850 MiB free disk space; installs per-user into its own folder.
+- **Unsigned installer:** Verify SHA-256 (`e1e75ea9f5792078a987c5c37d8e6eda30cfdd2ae534a287854f345716f0dc46`) before running. Needs ~850 MiB free disk space; installs per-user into its own folder.
 - **Upgrading from Storm 158.0.1 / 158.0.2 / 158.0.3 / 158.0.4:** Close Blade Storm and run the unified installer. It detects your existing installation, updates engine + built-in `chrome/*`, creates a rollback backup (`Storm-backup-<id>`), and preserves your profile, bookmarks, extensions, settings, and custom wallpapers.
 - **Blade Classic 2.3.x:** Runs side-by-side with a separate profile.
 
