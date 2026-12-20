@@ -2,6 +2,8 @@
 
 Единый мастер (`StormSetup/Package.cs`, `Wizard.cs`, `Storm.xaml`, `pack.py`, `compile.py`) поддерживает чистую установку и обновление Storm 158.0.1/2 с сохранением профиля, бэкапом и откатом. Обновлён [README.md](README.md) и ассеты в `assets/storm/showcase/`. Артефакт: `F:/ai-work/results/blade-storm-158.0.3/Blade-Storm-Setup-x64.exe`.
 
+Обновление 2026-12-20: в сборку и на страницу вошли перерисованные обои серии Ukrainian — **Home Turf, Ride or Die, No Trace, After Dark** (вместо прежних названий). Витрина `assets/storm/showcase/` перегенерирована; `pack.py` + `compile.py` собрали установщик 598 784 000 байт, SHA-256 `43f7191a9ae07d4c998b8dba430c9d08cb84a7bb915718f3a42aa9c959e66817`; `verify.py` (рендеры) и `verify.py ... test` (установка, откат, обновление 158.0.2, удаление) пройдены. Выпуск `storm-158.0.3` перезалит с новым установщиком и `.sha256`.
+
 ## Storm 158.0.2 · Windows
 
 [Сборка и ремонт](StormSetup/README.md): pack.py накладывает storm_ui.py на чистый шаблон 158.0.1. compile.py выпускает полный мастер и отдельный Fix. BrowserRegistration.cs регистрирует только кандидата в HKCU, StormLink.cs открывает HTTP(S) и HTML в профиле Storm. Проверки: Verify.cs и VerifyFix.cs. Классический канал не используется.
