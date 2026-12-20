@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO.Compression;
 using System;
+using System.Diagnostics;
 using System.Reflection;
 using System.IO;
 using System.Linq;
@@ -12,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using System.Security.Cryptography;
 class Verify {
- static Assembly lib;static string dir;static Type wizard,package;static BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
+ static Assembly lib;static string dir,setup;static Type wizard,package;static BindingFlags flags=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
  static object Create(Type type,params object[] args){return Activator.CreateInstance(type,flags,null,args,null);}
  static object Call(object t,string m,params object[] args){return t.GetType().GetMethod(m,flags).Invoke(t,args);}
  static void Demand(bool ok,string why){if(!ok)throw new Exception(why);}
@@ -53,7 +54,7 @@ class Verify {
  }
  static void CheckVersion(string root){
   foreach(string name in new[]{".storm-version",Version})
-   Demand(File.ReadAllText(Path.Combine(root,name)).Trim()=="158.0.4","Wrong version: "+name);
+   Demand(File.ReadAllText(Path.Combine(root,name)).Trim()=="158.0.5","Wrong version: "+name);
  }
  static void Test(){
   Demand(Path.GetFullPath(dir).TrimEnd('\\')==Path.GetTempPath().TrimEnd('\\'),"Expected private TEMP");
@@ -77,7 +78,7 @@ class Verify {
   string prefs=Path.Combine(root,"profile/prefs.js");
   string desktop=Path.Combine(root,"mock-desktop/Blade Storm.lnk"),menu=Path.Combine(root,"mock-menu/Blade Storm.lnk");
   Demand(File.Exists(desktop)&&File.Exists(menu)&&File.ReadAllText(prefs).Contains("ink-tokyo"),"New installation assets");
-  Console.WriteLine("PASS fresh 158.0.4: engine, wallpaper, shortcuts, chrome JS/CSS and VERSION");
+  Console.WriteLine("PASS fresh 158.0.5: engine, wallpaper, shortcuts, chrome JS/CSS and VERSION");
 
   // Synthetic 158.0.2, with the authentic ownership stamp, helper and engine.
   Put(root,".storm-version","158.0.2");
@@ -122,7 +123,7 @@ class Verify {
   Check(root,personal);
   Demand(File.Exists(desktop)&&File.Exists(menu),"Lost mock shortcuts");
   Demand(Directory.EnumerateDirectories(root,"Storm-backup-*").Any(b=>File.Exists(Path.Combine(b,JS))&&StockSha(Path.Combine(b,JS))==before[JS]),"Missing original JS backup");
-  Console.WriteLine("PASS synthetic 158.0.2 -> 158.0.4: JS replaced, CSS added, VERSION, backup and {0} personal fixtures",personal.Count);
+  Console.WriteLine("PASS synthetic 158.0.2 -> 158.0.5: JS replaced, CSS added, VERSION, backup and {0} personal fixtures",personal.Count);
   Put(root,".storm-version","158.0.3");
   Put(root,Version,"158.0.3\n");
   Put(root,JS,"// old BladeAppearance 158.0.3");
@@ -130,18 +131,32 @@ class Verify {
   Check(root,expected);
   CheckVersion(root);
   Check(root,personal);
-  Console.WriteLine("PASS synthetic 158.0.3 -> 158.0.4: engine/chrome updated, profile kept");
+  Console.WriteLine("PASS synthetic 158.0.3 -> 158.0.5: engine/chrome updated, profile kept");
+  Put(root,".storm-version","158.0.4");
+  Put(root,Version,"158.0.4\n");
+  Put(root,JS,"// old BladeAppearance 158.0.4");
+  var cli=new ProcessStartInfo(setup,"--self-update --quiet --wait-pid 0 --root \""+root+"\" --testing"){
+   UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};
+  using(var child=Process.Start(cli)){
+   string output=child.StandardOutput.ReadToEnd(),errors=child.StandardError.ReadToEnd();
+   child.WaitForExit();
+   Demand(child.ExitCode==0,"Self-update CLI failed: "+child.ExitCode+" "+output+" "+errors);
+  }
+  Check(root,expected);
+  CheckVersion(root);
+  Check(root,personal);
+  Console.WriteLine("PASS browser-launched self-update 158.0.4 -> 158.0.5 (headless CLI)");
   Call(New(root,CancellationToken.None),"Remove");
   Check(root,personal);
   Demand(!File.Exists(Path.Combine(root,Engine))&&!File.Exists(desktop)&&!File.Exists(menu),"Uninstall");
   Console.WriteLine("PASS test removal preserved profile");
  }
  [STAThread] static int Main(string[] a){try{
-  dir=a[1];lib=Assembly.LoadFile(Path.GetFullPath(a[0]));package=lib.GetType("Package",true);
+  dir=a[1];setup=Path.GetFullPath(a[0]);lib=Assembly.LoadFile(setup);package=lib.GetType("Package",true);
   if(a.Length==3&&a[2]=="test"){Test();return 0;}
   Demand(a.Length==2,"Unknown mode");
   wizard=lib.GetType("Wizard");var app=new Application();
-  object view=Create(wizard,false,true);var win=(Window)wizard.GetField("win",flags).GetValue(view);Call(view,"SetFolder",@"C:\Apps\Blade Storm");Render(win,"Setup");
+  object view=Create(wizard,false,true,false,0,null);var win=(Window)wizard.GetField("win",flags).GetValue(view);Call(view,"SetFolder",@"C:\Apps\Blade Storm");Render(win,"Setup");
   ((Button)((Panel)win.FindName("Thumbs")).Children[1]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));Demand(((TextBlock)win.FindName("SceneName")).Text=="Маска","scene click");Render(win,"SetupMask");Call(view,"Update",64,"Распаковываем браузер");Render(win,"Progress");Call(view,"Done","Стартовые обои: «Маска».");Render(win,"Done");return 0;
  }catch(Exception e){Console.Error.WriteLine(e.GetBaseException());return 1;}}
 }

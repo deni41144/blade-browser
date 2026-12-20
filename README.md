@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="assets/storm/showcase/blade-storm.jpg" width="100%" alt="Blade Storm 158.0.4 — браузер на базе Firefox для Windows">
+  <img src="assets/storm/showcase/blade-storm.jpg" width="100%" alt="Blade Storm 158.0.5 — браузер на базе Firefox для Windows">
 </p>
 
 <p align="center">
-  <a href="https://github.com/deni41144/blade-browser/releases/download/storm-158.0.4/Blade-Storm-Setup-x64.exe"><img src="assets/storm/showcase/download.png" width="380" alt="Скачать Blade Storm 158.0.4 для Windows 10 и 11, x64"></a>
+  <a href="https://github.com/deni41144/blade-browser/releases/download/storm-158.0.5/Blade-Storm-Setup-x64.exe"><img src="assets/storm/showcase/download.png" width="380" alt="Скачать Blade Storm 158.0.5 для Windows 10 и 11, x64"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/deni41144/blade-browser/releases/download/storm-158.0.4/Blade-Storm-Setup-x64.exe.sha256"><strong>SHA-256</strong></a>
+  <a href="https://github.com/deni41144/blade-browser/releases/download/storm-158.0.5/Blade-Storm-Setup-x64.exe.sha256"><strong>SHA-256</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/deni41144/blade-browser/releases/tag/storm-158.0.4"><strong>Релиз 158.0.4</strong></a>
+  <a href="https://github.com/deni41144/blade-browser/releases/tag/storm-158.0.5"><strong>Релиз 158.0.5</strong></a>
   &nbsp;·&nbsp;
   <a href="#collections"><strong>4 коллекции обоев</strong></a>
   &nbsp;·&nbsp;
@@ -26,7 +26,7 @@
 
 ---
 
-## Что нового в Storm 158.0.4
+## Что нового в Storm 158.0.5
 
 | Направление | Что появилось |
 |---|---|
@@ -34,7 +34,7 @@
 | **Blade Studio** | Переработанная главная витрина: крупный постер серии, палитра и быстрые кнопки (**Применить тему / Только обои / ▶ Оживить**) |
 | **Плитки и типографика** | **24 новых фона плиток** (*Манга*, *Неон*, *Аврора*) и **16 шрифтов** интерфейса, включая *Press Start 2P* |
 | **Живые эффекты и Island** | Предпросмотр эффектов курсора, текста и закрытия вкладок прямо в карточках меню; обложки треков в **Blade Island** |
-| **Обновления и Setup** | Встроенная проверка версий на GitHub; единый установщик обновляет **158.0.1 / 158.0.2 / 158.0.3 → 158.0.4** с сохранением профиля, бэкапом и откатом |
+| **Встроенный апдейтер** | В «B → Обновления» кнопка **«Обновить до 158.0.5»**: браузер сам скачивает установщик, сверяет SHA-256, закрывается, обновляет Storm и перезапускается. Единый установщик обновляет **158.0.1–158.0.4 → 158.0.5** с сохранением профиля, бэкапом и откатом |
 
 ---
 
@@ -46,7 +46,7 @@
 
 <p align="center">
   <a href="assets/storm/showcase/editions.jpg">
-    <img src="assets/storm/showcase/editions.jpg" width="100%" alt="16 новых обоев Blade Storm 158.0.4: серии Vesper, Military, Sanguine и Ukrainian">
+    <img src="assets/storm/showcase/editions.jpg" width="100%" alt="16 новых обоев Blade Storm 158.0.5: серии Vesper, Military, Sanguine и Ukrainian">
   </a>
 </p>
 
@@ -90,7 +90,7 @@
 
 <p align="center">
   <a href="assets/storm/showcase/tiles.jpg">
-    <img src="assets/storm/showcase/tiles.jpg" width="100%" alt="24 фона плиток (Манга, Неон, Аврора) и 16 шрифтов в Blade Storm 158.0.4">
+    <img src="assets/storm/showcase/tiles.jpg" width="100%" alt="24 фона плиток (Манга, Неон, Аврора) и 16 шрифтов в Blade Storm 158.0.5">
   </a>
 </p>
 
@@ -104,7 +104,7 @@
 
 <p align="center">
   <a href="assets/storm/showcase/fx-and-updates.jpg">
-    <img src="assets/storm/showcase/fx-and-updates.jpg" width="100%" alt="Живые превью эффектов курсора, вкладок и проверка обновлений Storm 158.0.4">
+    <img src="assets/storm/showcase/fx-and-updates.jpg" width="100%" alt="Живые превью эффектов курсора, вкладок и проверка обновлений Storm 158.0.5">
   </a>
 </p>
 
@@ -114,8 +114,8 @@
 
 ## Установка и обновление
 
-> **[Скачать Blade Storm 158.0.4 (Windows 10 / 11 x64)](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.4/Blade-Storm-Setup-x64.exe)**  
-> Размер: **571 МиБ** · На диске нужно ~850 МиБ · Контрольная сумма: [`Blade-Storm-Setup-x64.exe.sha256`](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.4/Blade-Storm-Setup-x64.exe.sha256)
+> **[Скачать Blade Storm 158.0.5 (Windows 10 / 11 x64)](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.5/Blade-Storm-Setup-x64.exe)**  
+> Размер: **571 МиБ** · На диске нужно ~850 МиБ · Контрольная сумма: [`Blade-Storm-Setup-x64.exe.sha256`](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.5/Blade-Storm-Setup-x64.exe.sha256)
 
 Установщик без цифровой подписи, поэтому Windows SmartScreen может показать предупреждение.
 
@@ -128,18 +128,18 @@
 Get-FileHash .\Blade-Storm-Setup-x64.exe -Algorithm SHA256
 ```
 
-Ожидаемый хеш для **Storm 158.0.4**:
+Ожидаемый хеш для **Storm 158.0.5**:
 
 ```text
-11B760E27FA101D6BE84EBC86936C1BCD6CAEB266C226E24B6FBCD7FB28F1638
+1CC0B4D7441E45CC8FD36065019A3B615AF68D301FCC5E7128BAA786D8493B5E
 ```
 
-Сравните его с [`Blade-Storm-Setup-x64.exe.sha256`](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.4/Blade-Storm-Setup-x64.exe.sha256). Если суммы не совпадают, не запускайте файл.
+Сравните его с [`Blade-Storm-Setup-x64.exe.sha256`](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.5/Blade-Storm-Setup-x64.exe.sha256). Если суммы не совпадают, не запускайте файл.
 
 </details>
 
 - **Чистая установка.** Запустите установщик, выберите в [мастере](assets/storm/setup.png) отдельную папку и стартовые обои. Установка выполняется только для текущего пользователя; запускайте браузер через ярлык **Blade Storm**.
-- **Обновление с 158.0.1 / 158.0.2 / 158.0.3.** Закройте все окна Blade Storm и запустите этот же `Blade-Storm-Setup-x64.exe`. Мастер сам определит установленный экземпляр, обновит движок и штатные `chrome/*` (включая новые обои, шрифты и Studio), сохранит ваш профиль, закладки, расширения и личные изображения. Предыдущая версия складывается в `Storm-backup-<id>`, при ошибке сработает автоматический откат.
+- **Обновление с 158.0.1 / 158.0.2 / 158.0.3 / 158.0.4.** Закройте все окна Blade Storm и запустите этот же `Blade-Storm-Setup-x64.exe`. Мастер сам определит установленный экземпляр, обновит движок и штатные `chrome/*` (включая новые обои, шрифты и Studio), сохранит ваш профиль, закладки, расширения и личные изображения. Предыдущая версия складывается в `Storm-backup-<id>`, при ошибке сработает автоматический откат.
 - **Blade Classic 2.3.x.** Обе версии работают рядом с независимыми профилями (история, пароли, расширения и закладки не смешиваются). В Classic 2.3.x откройте **B → Обновления → Проверить сейчас**, чтобы получить [патч 2.3.28](Patches/ReleaseNotes-v2.3.28.md) со ссылкой на Storm. Закладки переносятся через экспорт/импорт HTML.
 
 ---
@@ -149,14 +149,14 @@ Get-FileHash .\Blade-Storm-Setup-x64.exe -Algorithm SHA256
 <details>
 <summary><strong>English · Overview, download &amp; update</strong></summary>
 
-### Blade Storm 158.0.4 (Windows 10 / 11 x64)
+### Blade Storm 158.0.5 (Windows 10 / 11 x64)
 
-**[Download Blade-Storm-Setup-x64.exe](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.4/Blade-Storm-Setup-x64.exe)** · **[SHA-256](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.4/Blade-Storm-Setup-x64.exe.sha256)** · **[Release notes](https://github.com/deni41144/blade-browser/releases/tag/storm-158.0.4)**
+**[Download Blade-Storm-Setup-x64.exe](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.5/Blade-Storm-Setup-x64.exe)** · **[SHA-256](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.5/Blade-Storm-Setup-x64.exe.sha256)** · **[Release notes](https://github.com/deni41144/blade-browser/releases/tag/storm-158.0.5)**
 
 Blade Storm is a Firefox 158-based Windows browser featuring **Blade Studio**, **16 new 2560 × 1440 wallpaper + theme editions** (*Vesper*, *Military*, *Sanguine*, *Ukrainian*), **24 tile packs**, **16 UI fonts** (including *Press Start 2P*), live effect previews, **Blade Island** media covers, an Eco / Gaming resource limiter, and built-in GitHub release checks.
 
-- **Unsigned installer:** Verify SHA-256 (`11b760e27fa101d6be84ebc86936c1bcd6caeb266c226e24b6fbcd7fb28f1638`) before running. Needs ~850 MiB free disk space; installs per-user into its own folder.
-- **Upgrading from Storm 158.0.1 / 158.0.2 / 158.0.3:** Close Blade Storm and run the unified installer. It detects your existing installation, updates engine + built-in `chrome/*`, creates a rollback backup (`Storm-backup-<id>`), and preserves your profile, bookmarks, extensions, settings, and custom wallpapers.
+- **Unsigned installer:** Verify SHA-256 (`1cc0b4d7441e45cc8fd36065019a3b615af68d301fcc5e7128baa786d8493b5e`) before running. Needs ~850 MiB free disk space; installs per-user into its own folder.
+- **Upgrading from Storm 158.0.1 / 158.0.2 / 158.0.3 / 158.0.4:** Close Blade Storm and run the unified installer. It detects your existing installation, updates engine + built-in `chrome/*`, creates a rollback backup (`Storm-backup-<id>`), and preserves your profile, bookmarks, extensions, settings, and custom wallpapers.
 - **Blade Classic 2.3.x:** Runs side-by-side with a separate profile.
 
 </details>

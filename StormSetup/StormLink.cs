@@ -6,7 +6,7 @@ using System.Reflection;
 [assembly: AssemblyTitle("Blade Storm")]
 [assembly: AssemblyProduct("Blade Storm")]
 [assembly: AssemblyCompany("Blade Creations")]
-[assembly: AssemblyFileVersion("158.0.4.0")]
+[assembly: AssemblyFileVersion("158.0.5.0")]
 
 // Only addresses and local web documents cross the shell boundary. Firefox
 // expects -osint as its first flag and won't combine it with --profile.

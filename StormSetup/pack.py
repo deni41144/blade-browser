@@ -10,7 +10,7 @@ import zipfile
 
 from PIL import Image, ImageDraw, ImageOps
 
-VERSION = '158.0.4'
+VERSION = '158.0.5'
 # Extracted by storm-next/prepare.py from the SHA-pinned 158.0.2 installer.
 # Hash the complete tree, including prefs and extension defaults, not just blade.exe.
 REFERENCE = 'e59339a18c261d5eed2c2b022fe9bf9756714219ccfebfb25d50b81b799caacc'

@@ -62,7 +62,7 @@
         <StackPanel VerticalAlignment="Bottom">
           <TextBlock x:Name="Alert" Foreground="#FFB6BC" Margin="0,0,0,11" TextWrapping="Wrap" MaxHeight="58" FontSize="13"/>
           <Border Height="1" Background="#2C2E39" Margin="0,0,0,20"/>
-          <Grid><StackPanel VerticalAlignment="Center" x:Name="Specs"><TextBlock Text="Windows 10 / 11   ·   x64" FontFamily="Segoe UI Semibold" FontSize="13"/><TextBlock Text="Версия 158.0.4" FontSize="12" Foreground="#9FA3B6" Margin="0,4,0,0"/></StackPanel>
+          <Grid><StackPanel VerticalAlignment="Center" x:Name="Specs"><TextBlock Text="Windows 10 / 11   ·   x64" FontFamily="Segoe UI Semibold" FontSize="13"/><TextBlock Text="Версия 158.0.5" FontSize="12" Foreground="#9FA3B6" Margin="0,4,0,0"/></StackPanel>
             <Button x:Name="Go" Background="{DynamicResource Tint}" Foreground="#17121E" Width="216" Height="54" Padding="12,9" HorizontalAlignment="Right" FontSize="16" FontFamily="Segoe UI Semibold" IsDefault="True"><StackPanel Orientation="Horizontal"><TextBlock x:Name="ActionText" Text="Установить"/><Path Data="M0,7L18,7 M11,0L18,7 11,14" Stroke="#17121E" StrokeThickness="1.8" StrokeLineJoin="Round" Margin="18,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
           </Grid>
         </StackPanel>
