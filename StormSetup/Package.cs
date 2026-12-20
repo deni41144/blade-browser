@@ -123,7 +123,7 @@ internal sealed class Package {
         }else if(!Testing && Registered!=null)throw new IOException("Не найдены файлы зарегистрированного браузера.");
     }
     static void CheckVersion(string version){
-        if(version!="158.0.1" && version!="158.0.2" && version!=Identity.Version)
+        if(version!="158.0.1" && version!="158.0.2" && version!="158.0.3" && version!=Identity.Version)
             throw new IOException("Неподдерживаемая версия Blade Storm. Файлы не изменены.");
     }
     static string Digest(Stream stream){using(var hash=SHA256.Create())return BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","").ToLowerInvariant();}

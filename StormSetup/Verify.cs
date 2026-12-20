@@ -53,7 +53,7 @@ class Verify {
  }
  static void CheckVersion(string root){
   foreach(string name in new[]{".storm-version",Version})
-   Demand(File.ReadAllText(Path.Combine(root,name)).Trim()=="158.0.3","Wrong version: "+name);
+   Demand(File.ReadAllText(Path.Combine(root,name)).Trim()=="158.0.4","Wrong version: "+name);
  }
  static void Test(){
   Demand(Path.GetFullPath(dir).TrimEnd('\\')==Path.GetTempPath().TrimEnd('\\'),"Expected private TEMP");
@@ -77,7 +77,7 @@ class Verify {
   string prefs=Path.Combine(root,"profile/prefs.js");
   string desktop=Path.Combine(root,"mock-desktop/Blade Storm.lnk"),menu=Path.Combine(root,"mock-menu/Blade Storm.lnk");
   Demand(File.Exists(desktop)&&File.Exists(menu)&&File.ReadAllText(prefs).Contains("ink-tokyo"),"New installation assets");
-  Console.WriteLine("PASS fresh 158.0.3: engine, wallpaper, shortcuts, chrome JS/CSS and VERSION");
+  Console.WriteLine("PASS fresh 158.0.4: engine, wallpaper, shortcuts, chrome JS/CSS and VERSION");
 
   // Synthetic 158.0.2, with the authentic ownership stamp, helper and engine.
   Put(root,".storm-version","158.0.2");
@@ -122,7 +122,15 @@ class Verify {
   Check(root,personal);
   Demand(File.Exists(desktop)&&File.Exists(menu),"Lost mock shortcuts");
   Demand(Directory.EnumerateDirectories(root,"Storm-backup-*").Any(b=>File.Exists(Path.Combine(b,JS))&&StockSha(Path.Combine(b,JS))==before[JS]),"Missing original JS backup");
-  Console.WriteLine("PASS synthetic 158.0.2 -> 158.0.3: JS replaced, CSS added, VERSION, backup and {0} personal fixtures",personal.Count);
+  Console.WriteLine("PASS synthetic 158.0.2 -> 158.0.4: JS replaced, CSS added, VERSION, backup and {0} personal fixtures",personal.Count);
+  Put(root,".storm-version","158.0.3");
+  Put(root,Version,"158.0.3\n");
+  Put(root,JS,"// old BladeAppearance 158.0.3");
+  Call(New(root,CancellationToken.None),"Update");
+  Check(root,expected);
+  CheckVersion(root);
+  Check(root,personal);
+  Console.WriteLine("PASS synthetic 158.0.3 -> 158.0.4: engine/chrome updated, profile kept");
   Call(New(root,CancellationToken.None),"Remove");
   Check(root,personal);
   Demand(!File.Exists(Path.Combine(root,Engine))&&!File.Exists(desktop)&&!File.Exists(menu),"Uninstall");

@@ -16,8 +16,8 @@ using Forms=System.Windows.Forms;
 [assembly: AssemblyTitle("Blade Storm")]
 [assembly: AssemblyProduct("Blade Storm")]
 [assembly: AssemblyCompany("Blade Creations")]
-[assembly: AssemblyVersion("158.0.3.0")]
-[assembly: AssemblyFileVersion("158.0.3.0")]
+[assembly: AssemblyVersion("158.0.4.0")]
+[assembly: AssemblyFileVersion("158.0.4.0")]
 
 internal sealed class Wizard {
     internal readonly Window win;
