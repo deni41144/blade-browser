@@ -8,8 +8,8 @@ import sys
 import tempfile
 import zipfile
 
-VERSION = '158.0.6'
-BUILD = 6
+VERSION = '158.0.7'
+BUILD = 7
 BUILD_FILE = 'chrome/JS/BladeUpdateBuild.sys.mjs'
 # Extracted by storm-next/prepare.py from the SHA-pinned 158.0.2 installer.
 # Hash the complete tree, including prefs and extension defaults, not just blade.exe.

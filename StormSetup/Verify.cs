@@ -54,7 +54,7 @@ class Verify {
  }
  static void CheckVersion(string root){
   foreach(string name in new[]{".storm-version",Version})
-   Demand(File.ReadAllText(Path.Combine(root,name)).Trim()=="158.0.6","Wrong version: "+name);
+   Demand(File.ReadAllText(Path.Combine(root,name)).Trim()=="158.0.7","Wrong version: "+name);
  }
  const string Build="profile/chrome/JS/BladeUpdateBuild.sys.mjs", Added="profile/chrome/JS/BladeQA-new.sys.mjs";
  static void VerifyArchive(){
@@ -104,7 +104,7 @@ class Verify {
  }
  static void Deltas(string root,Dictionary<string,string> expected,Dictionary<string,string> personal){
   const string first="2027.1.1", second="2027.1.2";
-  string helper=Path.Combine(root,"Remove Storm.exe"), initial=Latest(root), archive=Fixture(first,7), digest=StockSha(archive);
+  string helper=Path.Combine(root,"Remove Storm.exe"), initial=Latest(root), archive=Fixture(first,8), digest=StockSha(archive);
   string helperHash=StockSha(helper), baseHash=StockSha(Path.Combine(root,".storm-base"));
   string log=Path.Combine(root,"profile/storm-update.jsonl");
   Demand(File.ReadAllLines(log).Last().Contains("\"exitCode\":0"),"Missing self-update log");
@@ -114,12 +114,12 @@ class Verify {
   File.Delete(baseFile);
   Reject<IOException>(()=>Call(New(root,CancellationToken.None),"ChromeUpdate",archive,digest,first),"missing base");
   File.WriteAllText(baseFile,baseText);
-  string stale=Fixture(first,6);
+  string stale=Fixture(first,7);
   Reject<InvalidDataException>(()=>Call(New(root,CancellationToken.None),"ChromeUpdate",stale,StockSha(stale),first),"stale build");
   Cli(helper,DeltaArgs(root,archive,first).Replace(digest,new string('0',64)),1);
   Demand(File.ReadAllLines(log).Last().Contains("\"exitCode\":1"),"Missing failed delta log");
   foreach(string bad in new[]{"profile/prefs.js","profile/chrome/../prefs.js","profile/chrome/js/bladeappearance.uc.js","profile/chrome/AUX.txt","profile/chrome/x:ads"}){
-   string broken=Fixture(first,7,bad);
+   string broken=Fixture(first,8,bad);
    Reject<InvalidDataException>(()=>Call(New(root,CancellationToken.None),"ChromeUpdate",broken,StockSha(broken),first),bad);
   }
   var interrupted=Create(package,root,new Action<int,string>((v,msg)=>{if(v==97)throw new IOException("QA pre-commit fault");}),CancellationToken.None,true);
@@ -136,7 +136,7 @@ class Verify {
   Reject<IOException>(()=>Call(New(root,CancellationToken.None),"Rollback",initial),"stale backup");
   Put(root,"profile/chrome/JS/new-local.uc.js","created after delta");
   personal.Add("profile/chrome/JS/new-local.uc.js",StockSha(Path.Combine(root,"profile/chrome/JS/new-local.uc.js")));
-  Cli(helper,DeltaArgs(root,Fixture(second,8),second),0);
+  Cli(helper,DeltaArgs(root,Fixture(second,9),second),0);
   string last=Latest(root);
   Demand(File.ReadAllText(Path.Combine(root,Version)).Trim()==second&&last!=backup,"Second delta failed");
   Reject<IOException>(()=>Call(interrupted,"Rollback",last),"interrupted rollback");
@@ -179,7 +179,7 @@ class Verify {
   string prefs=Path.Combine(root,"profile/prefs.js");
   string desktop=Path.Combine(root,"mock-desktop/Blade Storm.lnk"),menu=Path.Combine(root,"mock-menu/Blade Storm.lnk");
   Demand(File.Exists(desktop)&&File.Exists(menu)&&File.ReadAllText(prefs).Contains("ink-tokyo"),"New installation assets");
-  Console.WriteLine("PASS fresh 158.0.6: engine, wallpaper, shortcuts, chrome JS/CSS and VERSION");
+  Console.WriteLine("PASS fresh 158.0.7: engine, wallpaper, shortcuts, chrome JS/CSS and VERSION");
 
   Demand(File.ReadAllText(Path.Combine(root,".storm-base"))=="e59339a18c261d5eed2c2b022fe9bf9756714219ccfebfb25d50b81b799caacc","Wrong engine base");
   // Previous builds did not ship either marker. Check every supported predecessor.
@@ -235,7 +235,7 @@ class Verify {
   Check(root,personal);
   Demand(File.Exists(desktop)&&File.Exists(menu),"Lost mock shortcuts");
   Demand(Directory.EnumerateDirectories(root,"Storm-backup-*").Any(b=>File.Exists(Path.Combine(b,JS))&&StockSha(Path.Combine(b,JS))==before[JS]),"Missing original JS backup");
-  Console.WriteLine("PASS synthetic 158.0.2 -> 158.0.6: JS replaced, CSS added, VERSION, backup and {0} personal fixtures",personal.Count);
+  Console.WriteLine("PASS synthetic 158.0.2 -> 158.0.7: JS replaced, CSS added, VERSION, backup and {0} personal fixtures",personal.Count);
   string fullBackup=Latest(root);
   Cli(setup,"--rollback \""+fullBackup+"\"",0);
   Check(root,personal);
@@ -249,7 +249,7 @@ class Verify {
   Check(root,expected);
   CheckVersion(root);
   Check(root,personal);
-  Console.WriteLine("PASS synthetic 158.0.3 -> 158.0.6: engine/chrome updated, profile kept");
+  Console.WriteLine("PASS synthetic 158.0.3 -> 158.0.7: engine/chrome updated, profile kept");
   File.Delete(Path.Combine(root,".storm-base"));
   File.Delete(Path.Combine(root,Build));
   Put(root,".storm-version","158.0.5");
@@ -265,7 +265,7 @@ class Verify {
   Check(root,expected);
   CheckVersion(root);
   Check(root,personal);
-  Console.WriteLine("PASS browser-launched self-update 158.0.5 -> 158.0.6 (headless CLI)");
+  Console.WriteLine("PASS browser-launched self-update 158.0.5 -> 158.0.7 (headless CLI)");
   Deltas(root,expected,personal);
   Call(New(root,CancellationToken.None),"Remove");
   Check(root,personal);
