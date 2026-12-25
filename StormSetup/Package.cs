@@ -11,7 +11,7 @@ using System.Diagnostics;
 using Microsoft.Win32;
 using System.Runtime.InteropServices;
 
-internal sealed class Package {
+internal sealed partial class Package {
     const string Key = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\BladeStormV2";
     const string Stamp = "Blade Storm 158.0 / 5e71b998-1744-4d26-b332-d95c9b378703";
     const string Tag = ".storm-install";
@@ -106,14 +106,11 @@ internal sealed class Package {
                 throw new IOException("Эта папка занята. Выберите пустую папку для Blade Storm.");
             return;
         }
-        if(ExistsSafe(At(VersionTag))){
-            if(new FileInfo(At(VersionTag)).Length>64)throw new IOException("Не удалось проверить версию Storm.");
-            CheckVersion(File.ReadAllText(At(VersionTag)).Trim());
-        }
         if(!ExistsSafe(At("profile"))||!ExistsSafe(At(@"profile\chrome"))||!Directory.Exists(At(@"profile\chrome")))
             throw new IOException("Не найден профиль Blade Storm. Папка оставлена без изменений.");
         if(ExistsSafe(At(@"profile\parent.lock")))EnsureClosed(At(@"profile\parent.lock"));
         CheckTree(At(@"profile\chrome"));
+        InstalledVersion(Root);
         bool helper=ExistsSafe(At(Helper));
         if(ExistsSafe(At("app"))){
             CheckTree(At("app"));
@@ -123,13 +120,13 @@ internal sealed class Package {
         }else if(!Testing && Registered!=null)throw new IOException("Не найдены файлы зарегистрированного браузера.");
     }
     static void CheckVersion(string version){
-        if(version!="158.0.1" && version!="158.0.2" && version!="158.0.3" && version!="158.0.4" && version!=Identity.Version)
+        if(ParseVersion(version)<new Version(158,0,1))
             throw new IOException("Неподдерживаемая версия Blade Storm. Файлы не изменены.");
     }
     static string Digest(Stream stream){using(var hash=SHA256.Create())return BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","").ToLowerInvariant();}
     static string Target(string stage,string entry){
         if(!entry.StartsWith("app/",StringComparison.Ordinal)&&!entry.StartsWith("profile/",StringComparison.Ordinal))throw new InvalidDataException("Неизвестная папка пакета.");
-        if(entry.Contains(":")||entry.Contains("\\")||entry.Split('/').Any(x=>x==".."||x=="."||x.Length==0))throw new InvalidDataException("Недопустимый путь в пакете.");
+        if(entry.Split('/').Any(UnsafePart))throw new InvalidDataException("Недопустимый путь в пакете.");
         var file=Path.GetFullPath(Path.Combine(stage,entry));
         if(!file.StartsWith(stage+"\\",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Неверный путь.");return file;
     }
@@ -159,7 +156,7 @@ internal sealed class Package {
             }
         }
         if(FileDigest(Path.Combine(stage,@"app\blade.exe"))!=EngineHash ||
-           File.ReadAllText(Path.Combine(stage,@"profile\chrome\VERSION")).Trim()!=Identity.Version)
+           Small(stage,ChromeVersion)!=Identity.Version || ReadBuild(stage)!=Identity.Build)
             throw new InvalidDataException("Сборка браузера не соответствует версии установщика.");
         if(!keep){
             string prefs=Path.Combine(stage,@"profile\prefs.js");var content=File.ReadAllText(prefs);
@@ -170,13 +167,15 @@ internal sealed class Package {
         using(var rem=Resource("remove"))using(var output=File.Create(Path.Combine(stage,Helper)))rem.CopyTo(output);
         UnpackResource("link",Path.Combine(stage,@"app\StormLink.exe"));
         File.WriteAllText(Path.Combine(stage,Tag),Stamp);
-        File.WriteAllText(Path.Combine(stage,VersionTag),Identity.Version);
+        File.WriteAllText(Path.Combine(stage,VersionTag),Identity.Version,Encoding.ASCII);
+        File.WriteAllText(Path.Combine(stage,BaseTag),Identity.Engine,Encoding.ASCII);
         return stock;
     }
     internal string Args {get{return "--no-remote --new-instance --profile \""+At("profile")+"\" about:newtab";}}
     internal string Exe {get{return At(@"app\blade.exe");}}
     internal void Launch(){
-        if(Testing)throw new InvalidOperationException();
+        if(Testing||RecoveryRequired)throw new InvalidOperationException();
+        CheckTarget();
         using(Process process=Process.Start(new ProcessStartInfo(Exe,Args){WorkingDirectory=At("app"),UseShellExecute=true})){}
     }
     string Shortcut(bool desk){
@@ -198,15 +197,15 @@ internal sealed class Package {
             lnk.TargetPath=Exe;lnk.Arguments=Args;lnk.WorkingDirectory=At("app");lnk.Description="Blade Storm · V2";lnk.IconLocation=Exe+",0";lnk.Save();
         }finally{if(lnk!=null)Marshal.FinalReleaseComObject(lnk);Marshal.FinalReleaseComObject(shell);}
     }
-    void Register(){
+    void Register(string version){
         if(Testing)return;
         using(var key=Registry.CurrentUser.CreateSubKey(Key)){
-            key.SetValue("DisplayName",Name);key.SetValue("InstallLocation",Root);key.SetValue("DisplayVersion",Identity.Version);
+            key.SetValue("DisplayName",Name);key.SetValue("InstallLocation",Root);key.SetValue("DisplayVersion",version);
             key.SetValue("Publisher","Blade Creations");key.SetValue("DisplayIcon",Exe+",0");key.SetValue("EstimatedSize",(int)(Identity.Size/1024),RegistryValueKind.DWord);
             key.SetValue("NoModify",1);key.SetValue("NoRepair",1);key.SetValue("UninstallString","\""+At(Helper)+"\"");
         }
     }
-    void CommitRegistration(){
+    void CommitRegistration(string version){
         if(Testing)return;
         bool registered=Registered!=null;
         bool addBrowser=!BrowserRegistration.Check(Registry.CurrentUser,Root);
@@ -216,10 +215,10 @@ internal sealed class Package {
             if(registered){
                 using(var key=Registry.CurrentUser.OpenSubKey(Key,true)){
                     if(key==null||!Same(key.GetValue("InstallLocation") as string,Root))throw new IOException("Регистрация Storm изменилась.");
-                    key.SetValue("DisplayVersion",Identity.Version);
+                    key.SetValue("DisplayVersion",version);
                 }
             }else{
-                try{Register();}catch{Registry.CurrentUser.DeleteSubKey(Key,false);throw;}
+                try{Register(version);}catch{Registry.CurrentUser.DeleteSubKey(Key,false);throw;}
             }
         }catch{if(addBrowser)BrowserRegistration.Remove(Registry.CurrentUser,Root);throw;}
     }
@@ -235,7 +234,7 @@ internal sealed class Package {
     }
     void Switch(string name,string stage,string backup,Stack<Action> undo){
         string dst=At(name),src=Path.Combine(stage,name);
-        bool dir=name=="app"||name=="profile";
+        bool dir=name=="app"||name=="profile"||name==Chrome;
         if(ExistsSafe(dst)){
             if(name=="profile"||name==Tag||!Directory.Exists(backup))throw new IOException("Папка установки изменилась.");
             string saved=Path.Combine(backup,name);
@@ -243,6 +242,10 @@ internal sealed class Package {
             Move(dst,saved,dir);
             undo.Push(()=>Move(saved,dst,dir));
         }else EnsureParent(dst,undo);
+        if(!ExistsSafe(src)){
+            if(name==BaseTag||name==RollbackTag||name==VersionTag)return;
+            throw new InvalidDataException("Нет файла установки: "+name);
+        }
         Move(src,dst,dir);
         // Reverse the second move before restoring the original (including overwritten chrome files).
         undo.Push(()=>Move(dst,src,dir));
@@ -263,46 +266,17 @@ internal sealed class Package {
     string Deploy(bool update,int choice,bool desktop,bool menu){
         CheckRoot();
         if(update!=IsUpgrade)throw new IOException("Папка установки изменилась. Откройте мастер заново.");
-        if(new DriveInfo(Path.GetPathRoot(Root)).AvailableFreeSpace<Identity.Size+33554432)throw new IOException("Недостаточно места на диске установки.");
         bool keep=Owned;
-        string id=Guid.NewGuid().ToString("N").Substring(0,10);
-        string stage=At(".s-"+id), backup=At("Storm-backup-"+id);
-        if(ExistsSafe(stage)||ExistsSafe(backup))throw new IOException("Повторите установку.");
-        Directory.CreateDirectory(stage);
-        bool cleanup=true,backupCreated=false;
-        var undo=new Stack<Action>();
+        string from=keep?InstalledVersion(Root):null;
+        if(keep&&(ParseVersion(from)>ParseVersion(Identity.Version)||
+           (ParseVersion(from)>new Version(158,0,5)&&ReadBuild(Root)>Identity.Build)))
+            throw new IOException("Более новая версия Storm уже установлена.");
+        CheckSpace(Identity.Size);
+        string backup,stage=NewStage(out backup);
         try{
             var stock=Expand(stage,keep,choice);
-            change(96,update?"Обновляем Storm":"Завершаем установку");
-            cancel.ThrowIfCancellationRequested();
-            CheckRoot(stage);
-            if(Owned!=keep||IsUpgrade!=update)throw new IOException("Папка изменилась. Повторите установку.");
-            using(var profileLock=keep?LockProfile():null){
-                try{
-                    if(keep){Directory.CreateDirectory(backup);backupCreated=true;}
-                    Switch("app",stage,backup,undo);
-                    Switch(Helper,stage,backup,undo);
-                    if(keep){
-                        foreach(string entry in stock){
-                            cancel.ThrowIfCancellationRequested();
-                            Switch(entry,stage,backup,undo);
-                        }
-                    }else{
-                        Switch("profile",stage,backup,undo);
-                        Switch(Tag,stage,backup,undo);
-                    }
-                    Switch(VersionTag,stage,backup,undo);
-                    change(97,"Проверяем установку");
-                    cancel.ThrowIfCancellationRequested();
-                    CommitRegistration();
-                }catch{
-                    while(undo.Count>0){try{undo.Pop()();}catch{cleanup=false;}}
-                    if(!cleanup)throw new IOException("Не удалось завершить откат. Сохраните папки .s-"+id+" и Storm-backup-"+id+" для восстановления.");
-                    if(backupCreated)TryClean(backup);
-                    throw;
-                }
-            }
-        }finally{if(cleanup)TryClean(stage);}
+            Commit(stage,backup,stock,true,update,false,from,Identity.Version);
+        }finally{if(!RecoveryRequired)TryClean(stage);}
         if(!update){
             try{Link(true,desktop);Link(false,menu);}catch(Exception){return "Не все ярлыки удалось создать. Браузер установлен.";}
         }
