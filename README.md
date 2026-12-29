@@ -1,20 +1,20 @@
 <p align="center">
-  <a href="https://github.com/deni41144/blade-browser/releases/tag/storm-158.0.9"><img width="100%" src="assets/storm/endgame/cover.jpg" alt="Blade Storm · Endgame — партия в шахматы со Смертью"></a>
+  <a href="https://github.com/deni41144/blade-browser/releases/tag/storm-158.0.10"><img width="100%" src="assets/storm/endgame/cover.jpg" alt="Blade Storm · Endgame — партия в шахматы со Смертью"></a>
 </p>
 
 <p align="center">
-  <strong>Blade Storm 158.0.9</strong> &nbsp; · &nbsp; Windows 10 / 11 x64 &nbsp; · &nbsp; Firefox 158<br>
+  <strong>Blade Storm 158.0.10</strong> &nbsp; · &nbsp; Windows 10 / 11 x64 &nbsp; · &nbsp; Firefox 158<br>
   Браузер с 72 темами, живыми обоями и собственным редактором новой вкладки.
 </p>
 
 <p align="center">
-  <a href="https://github.com/deni41144/blade-browser/releases/download/storm-158.0.9/Blade-Storm-Setup-x64.exe"><img src="assets/storm/endgame/download.png" width="346" alt="Скачать Blade Storm для Windows x64"></a><br>
-  <a href="https://github.com/deni41144/blade-browser/releases/download/storm-158.0.9/Blade-Storm-Setup-x64.exe"><strong>EXE · 670 МиБ</strong></a> &nbsp; · &nbsp; <a href="https://github.com/deni41144/blade-browser/releases/download/storm-158.0.9/Blade-Storm-Setup-x64.sha256">SHA-256</a> &nbsp; · &nbsp; <a href="https://github.com/deni41144/blade-browser/releases/tag/storm-158.0.9">Что нового</a> &nbsp; · &nbsp; <a href="#english">English</a>
+  <a href="https://github.com/deni41144/blade-browser/releases/download/storm-158.0.10/Blade-Storm-Setup-x64.exe"><img src="assets/storm/endgame/download.png" width="346" alt="Скачать Blade Storm для Windows x64"></a><br>
+  <a href="https://github.com/deni41144/blade-browser/releases/download/storm-158.0.10/Blade-Storm-Setup-x64.exe"><strong>EXE · 670 МиБ</strong></a> &nbsp; · &nbsp; <a href="https://github.com/deni41144/blade-browser/releases/download/storm-158.0.10/Blade-Storm-Setup-x64.sha256">SHA-256</a> &nbsp; · &nbsp; <a href="https://github.com/deni41144/blade-browser/releases/tag/storm-158.0.10">Что нового</a> &nbsp; · &nbsp; <a href="#english">English</a>
 </p>
 
 <p align="center">
-  <strong>Переходите с прошлой версии?</strong> Для Endgame нужна новая папка.<br>
-  <a href="#update">Установка и перенос закладок</a> &nbsp; · &nbsp; <a href="#collections">Галерея</a> &nbsp; · &nbsp; <a href="#performance">Замеры</a>
+  <strong>Уже установлен Storm?</strong> Обновите браузер с сохранением профиля.<br>
+  <a href="#update">Как обновить или установить</a> &nbsp; · &nbsp; <a href="#collections">Галерея</a> &nbsp; · &nbsp; <a href="#performance">Замеры</a>
 </p>
 
 <a id="trailer"></a>
@@ -95,11 +95,19 @@
 
 ## 04 &nbsp; Установка и переход с предыдущей версии
 
-**158.0.9 устанавливается отдельно.** Новый экземпляр хранит профиль в `Data/profile`. Закладки, пароли, расширения и настройки из старой версии автоматически не переносятся. Старую папку можно оставить и запускать прежнюю версию из неё.
+Сохраните работу перед обновлением. Закладки, история, расширения и настройки остаются в прежнем профиле. Если на компьютере несколько копий Storm, проверьте путь и номер версии в мастере.
 
-1. Скачайте [установщик Windows x64](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.9/Blade-Storm-Setup-x64.exe). Подготовьте около 1 ГБ свободного места для распаковки. У файла нет цифровой подписи. Сверьте [SHA-256](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.9/Blade-Storm-Setup-x64.sha256) перед запуском.
-2. Укажите **новую** папку с коротким путём на локальном диске. Родительская папка должна существовать. Выберите одну из трёх тем (Endgame, Last Tram или Deep Blue) и режим эффектов.
-3. Откройте браузер из мастера. Для следующих запусков используйте ярлык или `Blade Storm.cmd` в папке установки.
+| У вас установлена | Как перейти на 158.0.10 |
+|---|---|
+| **Storm 158.0.6 или 158.0.7** | Откройте **B → Обновления → Проверить сейчас**. Если доступна кнопка **«Обновить до 158.0.10»**, нажмите её и дождитесь перезапуска. Совместимые сборки сами загрузят пакет интерфейса (524 МиБ). |
+| **Storm 158.0.9** | Закройте Storm. Один раз запустите [новый EXE](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.10/Blade-Storm-Setup-x64.exe) и выберите **прежнюю папку**, где лежит `Blade Storm.cmd`. Убедитесь, что вверху показано **158.0.9 → 158.0.10**, и нажмите **«Обновить Blade Storm»**. |
+| **Classic или более ранняя версия** | Установите Storm в новую папку и перенесите закладки по инструкции ниже. Сохраните прежнюю установку. |
+
+**Следующие обновления.** В **B → Обновления** включите **«Проверять при запуске»**. Blade будет проверять выпуски при запуске не чаще раза в сутки. В новой установке эта настройка выключена. Нажатие «Обновить» запускает загрузку, проверку и перезапуск. ZIP распаковывать вручную не нужно.
+
+**Первая установка.** Скачайте [установщик Windows x64](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.10/Blade-Storm-Setup-x64.exe) и сверьте [SHA-256](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.10/Blade-Storm-Setup-x64.sha256). У файла нет цифровой подписи. Для распаковки понадобится около 1 ГБ. Укажите короткий путь к новой папке на локальном диске. Выберите Endgame, Last Tram или Deep Blue и режим эффектов. Открывайте браузер ярлыком или через `Blade Storm.cmd`.
+
+[Как вернуться к предыдущему оформлению](StormSetup/README.md#rollback-endgame)
 
 <details>
 <summary><strong>Проверить скачанный файл в PowerShell</strong></summary>
@@ -113,7 +121,7 @@
 Ожидаемый результат без учёта регистра
 
 ```text
-a30e4d3dd9a9b8b42c138efb92943ff7590dc97ea89a78f681691b6576c79065
+6f4c6b6458a1667f174469eb299993b49060ffe9bc13368e6a06b475201defbd
 ```
 
 Если хеш отличается, не запускайте файл. Совпадение подтверждает целостность загрузки. Хеш размещён рядом с файлом и не подтверждает личность издателя.
@@ -121,23 +129,23 @@ a30e4d3dd9a9b8b42c138efb92943ff7590dc97ea89a78f681691b6576c79065
 </details>
 
 <details>
-<summary><strong>Перенести закладки из Storm или Classic</strong></summary>
+<summary><strong>Перенести закладки из Classic или отдельного профиля</strong></summary>
 
 В старом браузере нажмите **Ctrl + Shift + O**. В меню **«Импорт и резервные копии»** выберите экспорт закладок в HTML и сохраните файл. Откройте ту же библиотеку в Endgame и импортируйте этот HTML. Проверьте папки закладок, прежде чем удалять старую установку.
-
-Если в меню B предыдущего Storm появилась новая версия, скачайте полный EXE по ссылке выше. Для Endgame отдельный ZIP обновления интерфейса не выпускается.
 
 </details>
 
 <a id="english"></a>
 
-## English &nbsp; · &nbsp; Blade Storm 158.0.9
+## English &nbsp; · &nbsp; Blade Storm 158.0.10
 
-[Download Windows x64 · 670 MiB](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.9/Blade-Storm-Setup-x64.exe) · [SHA-256](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.9/Blade-Storm-Setup-x64.sha256) · [40-second trailer](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.9/Blade-Storm.mp4)
+[Download Windows x64 · 670 MiB](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.10/Blade-Storm-Setup-x64.exe) · [SHA-256](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.10/Blade-Storm-Setup-x64.sha256) · [40-second trailer](https://github.com/deni41144/blade-browser/releases/download/storm-158.0.9/Blade-Storm.mp4)
 
 Blade Storm is a Firefox 158-based browser for Windows 10 and 11. Studio includes 72 themes in 13 collections. Preview a theme, apply its wallpaper alone or customize tile, cursor and tab effects individually. Google is the default search engine. Blade Search is optional.
 
-**Install in a new folder.** This release uses a separate profile under `Data/profile`. It does not import your old data. Keep the previous installation and export bookmarks as HTML from its Library (**Ctrl + Shift + O**), then import the file into Endgame. The installer is unsigned. Verify its SHA-256 before running it and allow around 1 GB for extraction. Use the shortcut or `Blade Storm.cmd` to reopen the browser. Startup update checks are off by default.
+**Already using Storm?** On compatible 158.0.6 and 158.0.7 installations, go to **B → Обновления → Проверить сейчас** and click **Обновить до 158.0.10**. Save your work first. Blade restarts after verification. On **158.0.9**, close Storm and run the new installer once. Select the **existing folder** containing `Blade Storm.cmd` and confirm the upgrade. Your profile stays in place.
+
+**New to Storm or coming from Classic?** Use a new folder with a short path and allow around 1 GB for extraction. You can export bookmarks from the old Library (**Ctrl + Shift + O**) as HTML and import them in Storm. The installer is unsigned. Verify the SHA-256 before running it. Startup checks are optional and run at most once a day when enabled.
 
 ---
 
